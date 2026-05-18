@@ -148,56 +148,67 @@
                 <div className="glass-panel p-6 rounded-xl border-l-4 border-ip">
                     <h3 className="text-2xl font-bold text-white mb-4">Topologie Spine-Leaf : Le Cœur du Réacteur</h3>
                     
-                    <Accordion title="Le grand basculement : Matrice SDI vs IP Spine-Leaf" colorClass="text-broadcast" isOpenDefault={true}>
+                    <Accordion title="Le grand basculement : Trafic Nord-Sud (SDI) vs Est-Ouest (IP)" colorClass="text-broadcast" isOpenDefault={true}>
                         <div className="space-y-4 text-gray-300">
-                            <p>Pour comprendre la révolution du ST 2110, il faut comprendre le mur de briques qu'était devenu le SDI en télévision 4K/UHD.</p>
+                            <p>Pour comprendre la révolution du ST 2110 face aux ingénieurs, il faut comprendre l'impasse physique du SDI en 4K/UHD, et surtout le changement de nature du trafic.</p>
                             
                             <div className="grid md:grid-cols-2 gap-4 mt-4">
                                 <div className="p-4 border border-broadcast/50 bg-black/40 rounded-lg">
-                                    <h4 className="font-bold text-broadcast mb-2 text-lg">L'Ancien Monde : Matrice SDI</h4>
-                                    <p className="text-sm mb-3">Une grille SDI est un gigantesque boîtier matériel central (cross-point) qui relie physiquement une entrée à une sortie.</p>
+                                    <h4 className="font-bold text-broadcast mb-2 text-lg">L'Ancien Monde : Matrice SDI (Nord-Sud)</h4>
+                                    <p className="text-sm mb-3">Le signal entre dans la matrice (Nord), est croisé au centre, et sort vers un écran (Sud). C'est un boîtier matériel monolithique.</p>
                                     <ul className="list-disc pl-5 space-y-2 text-sm text-gray-400">
-                                        <li><strong>Goulot central :</strong> Si le châssis central meurt, toute la chaîne de télévision tombe en écran noir.</li>
-                                        <li><strong>Bloquant :</strong> Si tu as une matrice de 512 ports et que tu as besoin d'une 513ème caméra, tu ne peux pas. Le système ne "scale" (évolue) pas.</li>
+                                        <li><strong>Goulot central (SPOF) :</strong> Si le contrôleur de la matrice grille, l'écran devient noir pour toute la chaîne.</li>
+                                        <li><strong>Limitation de fond de panier :</strong> Si tu as une matrice de 512 ports et que tu as besoin d'une 513ème caméra, tu es bloqué. Le système ne peut pas s'agrandir.</li>
                                     </ul>
                                 </div>
                                 
                                 <div className="p-4 border border-ip/50 bg-slate-900 rounded-lg">
-                                    <h4 className="font-bold text-ip mb-2 text-lg">Le Nouveau Monde : Switchs IP</h4>
-                                    <p className="text-sm mb-3">On remplace le boîtier central unique par du routage informatique réparti sur plusieurs switchs interconnectés (Spine-Leaf).</p>
+                                    <h4 className="font-bold text-ip mb-2 text-lg">Le Nouveau Monde : Spine-Leaf (Est-Ouest)</h4>
+                                    <p className="text-sm mb-3">En IP, les serveurs, les EVS et les stations de montage échangent tous ensemble transversalement (Est-Ouest).</p>
                                     <ul className="list-disc pl-5 space-y-2 text-sm text-gray-400">
-                                        <li><strong>Décentralisé :</strong> Il n'y a plus de "routeur unique". La matrice est désormais virtuelle.</li>
-                                        <li><strong>Évolutivité infinie (Scale-out) :</strong> Tu ajoutes simplement un petit switch "Leaf" (Feuille) supplémentaire au bout du réseau pour y brancher 40 nouvelles machines.</li>
+                                        <li><strong>La matrice est virtuelle :</strong> Elle est répartie sur tous les switchs informatiques du réseau de manière décentralisée.</li>
+                                        <li><strong>Scale-out (Évolutivité horizontale) :</strong> Tu ajoutes simplement un nouveau switch "Leaf" pour y brancher 40 nouvelles machines UHD, sans devoir remplacer le cœur du système.</li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
                     </Accordion>
 
-                    <Accordion title="La Métaphore pour comprendre : Les Gares de Péage et l'Autoroute" colorClass="text-ip" isOpenDefault={true}>
+                    <Accordion title="Anatomie du Spine-Leaf : Le Déterminisme avant tout" colorClass="text-ip" isOpenDefault={true}>
                         <div className="space-y-4 text-sm text-gray-300">
-                            <p>L'architecture Spine-Leaf peut sembler abstraite. Visualisons-la avec le trafic routier pour comprendre sa règle la plus stricte.</p>
-                            <ul className="list-disc pl-5 space-y-3">
-                                <li><strong className="text-white">Les Leafs (Gares de Péage / Entrées d'autoroute) :</strong> Ce sont les switchs de "bordure". Tes caméras, serveurs et stations de montage habitent dans la ville. Quand ils veulent envoyer une vidéo, ils entrent par le péage (le Leaf). <br/><span className="text-broadcast">Règle absolue : Deux Leafs ne sont JAMAIS reliés entre eux par une petite route départementale.</span></li>
-                                <li><strong className="text-white">Les Spines (L'Autoroute XXL à plusieurs voies) :</strong> Ce sont les énormes switchs centraux. Ils ne sont connectés qu'aux Leafs. Ils n'hébergent aucune machine.</li>
-                            </ul>
-                            <div className="bg-slate-800 p-4 rounded border-l-4 border-ip mt-2">
-                                <h5 className="font-bold text-white mb-1">Pourquoi cette règle stricte ? La "Prédictibilité".</h5>
-                                <p className="text-gray-400">En informatique classique, les données prennent des petits chemins de traverse imprévisibles, créant des embouteillages (latence variable). Dans un Spine-Leaf, pour aller d'une caméra (Ville A) à une station de montage (Ville B), le trajet est <strong className="text-white">toujours exactement le même</strong> : Entrée au Péage A (Leaf) &rarr; Autoroute (Spine) &rarr; Sortie au Péage B (Leaf). Il y aura <em>toujours</em> un seul saut. La latence devient fixe et mathématiquement infaillible, ce qui est vital pour éviter le décalage labial en télévision.</p>
+                            <p>C'est ici que l'IP d'entreprise devient de l'IP Broadcast. Pour concurrencer la fiabilité temporelle d'un câble SDI, le réseau informatique doit offrir une latence absolument fixe et prévisible. C'est le rôle du Spine-Leaf.</p>
+                            
+                            <div className="grid gap-4 mt-2">
+                                <div className="bg-slate-800 p-4 rounded border-l-2 border-ip">
+                                    <h5 className="font-bold text-white mb-2 text-base">1. Les "Leafs" (Top-of-Rack / L'Accès)</h5>
+                                    <p className="text-gray-400 mb-2">Ce sont les switchs situés physiquement en haut des baies serveurs (ports SFP28 25GbE). Les caméras et tes stations de montage s'y branchent. <strong className="text-white">Règle d'architecture absolue : Deux Leafs ne sont JAMAIS reliés directement entre eux.</strong></p>
+                                    <p className="text-gray-400">S'ils l'étaient, le réseau informatique créerait des "chemins de traverse" pour les données. Or, un chemin imprévisible crée une latence imprévisible (jitter), ce qui détruit instantanément la synchronisation audiovisuelle.</p>
+                                </div>
+                                
+                                <div className="bg-slate-800 p-4 rounded border-l-2 border-blue-400">
+                                    <h5 className="font-bold text-white mb-2 text-base">2. Les "Spines" (La Dorsale de Transit)</h5>
+                                    <p className="text-gray-400 mb-2">Ces switchs monstres (ports QSFP 100/400GbE) ne sont connectés <em>qu'aux Leafs</em>. Aucune caméra n'y est branchée. Chaque Leaf est relié physiquement à <strong>tous</strong> les Spines de l'infrastructure.</p>
+                                    <p className="text-gray-400">C'est la garantie de l'<strong>Équidistance</strong> : Pour aller d'une caméra (branchée sur le Leaf A) à ta station de montage (sur le Leaf B), le paquet IP fera toujours exactement <strong>3 sauts (Hops) : Leaf A &rarr; Spine &rarr; Leaf B</strong>. La latence est fixe, garantie et prévisible à la microseconde près. Le SDI est émulé à la perfection.</p>
+                                </div>
+
+                                <div className="bg-slate-800 p-4 rounded border-l-2 border-broadcast">
+                                    <h5 className="font-bold text-white mb-2 text-base">3. ECMP (Equal-Cost Multi-Path)</h5>
+                                    <p className="text-gray-400">Si un Leaf est connecté à 4 Spines différents par 4 câbles fibres, comment choisit-il son chemin ? En informatique d'entreprise classique (Spanning Tree), on désactiverait 3 câbles pour éviter une boucle fatale (tempête de broadcast). En Broadcast IP, on utilise le routage ECMP. Le routeur répartit la charge vidéo UHD simultanément sur les 4 câbles actifs. Si un technicien débranche un Spine par erreur, le trafic est instantanément et mathématiquement redistribué sur les 3 autres. C'est l'anti-fragilité par design.</p>
+                                </div>
                             </div>
                         </div>
                     </Accordion>
 
-                    <Accordion title="Le concept de Multicast & IGMPv3 (Comment s'abonne-t-on ?)" colorClass="text-video">
+                    <Accordion title="Le concept de Multicast & IGMPv3 (L'abonnement intelligent)" colorClass="text-video">
                         <div className="space-y-4 text-gray-300 text-sm">
-                            <p>En VOD (Netflix), on utilise de l'<strong>Unicast</strong> : 1 serveur envoie un flux direct à 1 utilisateur. En Broadcast ST 2110, si 10 monteurs et 5 régies veulent voir la même caméra 4K, utiliser l'Unicast obligerait la caméra à émettre 15 fois son flux (soit 150 Gbps !). Sa carte réseau exploserait.</p>
-                            <p>La solution : <strong>Le Multicast</strong>. La caméra n'émet son flux <em>qu'une seule fois</em> vers une adresse réseau "virtuelle" (ex: 239.100.0.1). C'est le réseau lui-même (les switchs Spine-Leaf) qui se charge de dupliquer les paquets uniquement vers les ports où quelqu'un a demandé l'image.</p>
+                            <p>En VOD (Netflix), on utilise de l'<strong>Unicast</strong> : 1 serveur Netflix envoie un flux direct à 1 utilisateur. En ST 2110, si 10 monteurs et 5 régies veulent voir la même caméra 4K, utiliser l'Unicast obligerait la caméra à émettre 15 fois son flux de 10 Gbps (soit 150 Gbps !). Sa carte réseau exploserait.</p>
+                            <p>La solution : <strong>Le Multicast</strong>. La caméra n'émet son flux <em>qu'une seule fois</em> vers une adresse réseau "virtuelle" (ex: 239.100.0.1). C'est l'intelligence du réseau (les switchs Spine-Leaf) qui se charge de dupliquer les paquets au dernier moment, uniquement vers les ports des machines qui l'ont demandé.</p>
                             
                             <div className="bg-slate-800 p-4 rounded-lg mt-4 border-l-4 border-video">
                                 <h5 className="font-bold text-white mb-2">La mécanique en 2 étapes :</h5>
                                 <ul className="list-disc pl-5 space-y-2 text-gray-400">
-                                    <li><strong className="text-white">IGMPv3 (Internet Group Management Protocol) :</strong> Le langage entre ton ordinateur de montage et le switch Leaf. Ton logiciel envoie une trame IGMP : <em>"Moi, ordinateur, je veux m'abonner à la chaîne vidéo 239.100.0.1 émise spécifiquement par la source 172.16.5.5."</em> (C'est ce qu'on appelle le SSM - Source-Specific Multicast).</li>
-                                    <li><strong className="text-white">PIM-SM (Protocol Independent Multicast) :</strong> Le langage entre les switchs (Leafs et Spines). Ils communiquent entre eux pour construire un "arbre de distribution" optimal. Si personne ne demande le flux de la Caméra 8, le switch ne laisse même pas entrer les données de la caméra dans la colonne vertébrale (Spine), économisant ainsi une bande passante massive.</li>
+                                    <li><strong className="text-white">IGMPv3 (Internet Group Management Protocol) :</strong> C'est la télécommande entre ton logiciel de montage et ton switch de baie (Leaf). Quand tu cliques sur une caméra, ton PC envoie un message IGMP : <em>"Abonne-moi à la chaîne vidéo 239.100.0.1 émise spécifiquement par l'IP source 172.16.5.5."</em> (SSM - Source-Specific Multicast).</li>
+                                    <li><strong className="text-white">PIM-SM (Protocol Independent Multicast) :</strong> Le langage entre les switchs (Leafs et Spines). Ils communiquent pour construire un "arbre" de distribution. Si personne dans la rédaction ne demande à voir la "Caméra 8", le switch d'entrée ne laisse même pas le signal vidéo 4K monter dans la colonne vertébrale (Spine), protégeant ainsi la bande passante globale de FTV.</li>
                                 </ul>
                             </div>
                         </div>
@@ -205,7 +216,7 @@
                 </div>
 
                 <StrategicNote>
-                    Le but ultime de l'architecture Spine-Leaf est de tuer l'imprévisibilité IT, la première cause de stress lors d'un direct. Grâce à l'interdiction des "petits chemins" entre les machines et à l'IGMP qui coupe les flux inutiles, le processeur de ta machine de montage n'est jamais pollué par les données des autres plateaux.
+                    Le but ultime de l'architecture Spine-Leaf est de tuer l'imprévisibilité IT, la première cause de stress lors d'un direct. Grâce à l'interdiction absolue de créer des "chemins de traverse" entre les machines et à l'IGMP qui filtre les flux inutiles, le processeur de ta machine de montage n'est jamais pollué par les données massives des autres plateaux.
                 </StrategicNote>
             </div>
         );
@@ -269,20 +280,20 @@
 
                     <Accordion title="3. Décrypter l'adresse Multicast (Le fameux 239.x.x.x /8)" colorClass="text-video" isOpenDefault={true}>
                         <div className="space-y-4 text-gray-300 text-sm">
-                            <p>Lorsqu'on te donne une adresse IP Multicast, comme <code>239.120.10.5</code>, on te dit souvent que c'est un réseau "/8". Mais l'adresse Multicast ne désigne pas une "machine", elle désigne une <strong>chaîne de télévision virtuelle</strong>.</p>
+                            <p>Lorsqu'on te donne une adresse IP Multicast, comme <code>239.120.10.5</code>, on te dit souvent que c'est un réseau "/8". Mais l'adresse Multicast ne désigne pas une "machine" physique, elle désigne une <strong>chaîne de télévision virtuelle</strong>.</p>
                             
                             <div className="p-4 border border-gray-700 bg-slate-900 rounded-lg">
                                 <h4 className="font-bold text-white mb-2">Pourquoi la plage commence toujours par 239 ?</h4>
                                 <p className="mb-2">Le monde IT a réservé des plages spécifiques pour le trafic "De un vers plusieurs" (Classe D). La plage qui va de <code>239.0.0.0</code> à <code>239.255.255.255</code> s'appelle le <strong>"Administratively Scoped IPv4 Multicast Space"</strong>.</p>
                                 <ul className="list-disc pl-5 space-y-2 text-gray-400">
-                                    <li><strong>La garantie de sécurité :</strong> Le rôle d'une adresse 239.x.x.x est de garantir que <em>jamais</em> cette vidéo ne franchira les routeurs de bordure de ton bâtiment pour fuir sur l'Internet public mondial. C'est un espace de diffusion "privé" réservé à l'entreprise.</li>
-                                    <li><strong>L'explication du /8 :</strong> Cela signifie que le 1er octet (le nombre <strong>239</strong>) est verrouillé en dur par l'administrateur. Les 3 autres octets (24 bits libres) permettent aux ingénieurs de créer plus de 16 millions de "chaînes" (Groupes Multicast) différentes à l'intérieur du bâtiment !</li>
+                                    <li><strong>La garantie de sécurité :</strong> Le rôle d'une adresse 239.x.x.x est de garantir que <em>jamais</em> cette vidéo ne franchira les routeurs de bordure de ton bâtiment pour fuir sur l'Internet public mondial. C'est un espace de diffusion "privé" strictement réservé à l'entreprise.</li>
+                                    <li><strong>L'explication du /8 :</strong> Si tu as suivi le chapitre précédent sur le Masque, tu as deviné ! Le masque /8 signifie que <em>seul le 1er octet</em> (le nombre <strong>239</strong>) est verrouillé en dur. Les 3 autres octets (donc 24 bits libres) permettent aux architectes FTV de créer 2 puissance 24 = <strong>plus de 16 millions de "chaînes" (Groupes Multicast) différentes</strong> à l'intérieur du bâtiment !</li>
                                 </ul>
                                 <div className="mt-4 p-3 bg-black/50 border-l-2 border-video rounded">
-                                    <strong className="text-white text-xs uppercase tracking-widest block mb-1">Convention classique Broadcast :</strong>
-                                    <code>239.<span className="text-video font-bold">120</span>.x.x</code> = Toutes les Essences Vidéo (-20)<br/>
-                                    <code>239.<span className="text-audio font-bold">130</span>.x.x</code> = Toutes les Essences Audio (-30)<br/>
-                                    <code>239.<span className="text-data font-bold">140</span>.x.x</code> = Toutes les Métadonnées (-40)
+                                    <strong className="text-white text-xs uppercase tracking-widest block mb-1">Convention de matriçage Broadcast FTV :</strong>
+                                    <code>239.<span className="text-video font-bold">120</span>.x.x</code> = L'étage des Essences Vidéo (-20)<br/>
+                                    <code>239.<span className="text-audio font-bold">130</span>.x.x</code> = L'étage des Essences Audio (-30)<br/>
+                                    <code>239.<span className="text-data font-bold">140</span>.x.x</code> = L'étage des Métadonnées (-40)
                                 </div>
                             </div>
                         </div>
