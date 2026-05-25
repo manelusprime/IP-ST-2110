@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ST 2110 - Écosystème Broadcast</title>
+    <title>ST 2110 - Labo FTV</title>
     
     <!-- React & ReactDOM -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
@@ -58,19 +58,20 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect } = React;
+        const { useState } = React;
 
         // --- ICONS ---
         const IconNetwork = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>;
-        const IconClock = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>;
         const IconLayers = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>;
         const IconCode = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>;
-        const IconCalc = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>;
+        const IconHardware = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" /></svg>;
         const IconCpu = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" /></svg>;
+        const IconCalc = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>;
         const IconMap = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>;
-        const IconLayout = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" /></svg>;
         const IconChevronDown = ({ className }) => <svg className={`w-5 h-5 ${className}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>;
         const IconBrain = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>;
+        const IconClock = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>;
+        const IconLayout = () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" /></svg>;
 
         // --- REUSABLE COMPONENTS ---
 
@@ -83,7 +84,7 @@
                         className={`w-full flex justify-between items-center p-4 hover:bg-gray-800/80 transition-colors ${colorClass}`}
                     >
                         <span className="font-bold text-lg flex items-center gap-2">
-                            <IconBrain /> Deep Dive : {title}
+                            <IconBrain /> {title}
                         </span>
                         <IconChevronDown className={`transform transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
@@ -143,91 +144,82 @@
 
         // --- SECTION COMPONENTS ---
 
-        const ArchitectureDeep = () => (
+        const ArchitectureNetwork = () => (
             <div className="space-y-6 fade-in">
                 <div className="glass-panel p-6 rounded-xl border-l-4 border-ip">
-                    <h3 className="text-2xl font-bold text-white mb-4">Topologie Spine-Leaf : Le Cœur du Réacteur</h3>
+                    <h3 className="text-2xl font-bold text-white mb-4">Architecture Réseaux (Jour 1)</h3>
                     
-                    <Accordion title="Le grand basculement : Trafic Nord-Sud (SDI) vs Est-Ouest (IP)" colorClass="text-broadcast" isOpenDefault={true}>
-                        <div className="space-y-4 text-gray-300">
-                            <p>Pour comprendre la révolution du ST 2110 face aux ingénieurs, il faut comprendre l'impasse physique du SDI en 4K/UHD, et surtout le changement de nature du trafic.</p>
-                            
-                            <div className="grid md:grid-cols-2 gap-4 mt-4">
-                                <div className="p-4 border border-broadcast/50 bg-black/40 rounded-lg">
-                                    <h4 className="font-bold text-broadcast mb-2 text-lg">L'Ancien Monde : Matrice SDI (Nord-Sud)</h4>
-                                    <p className="text-sm mb-3">Le signal entre dans la matrice (Nord), est croisé au centre, et sort vers un écran (Sud). C'est un boîtier matériel monolithique.</p>
-                                    <ul className="list-disc pl-5 space-y-2 text-sm text-gray-400">
-                                        <li><strong>Goulot central (SPOF) :</strong> Si le contrôleur de la matrice grille, l'écran devient noir pour toute la chaîne.</li>
-                                        <li><strong>Limitation de fond de panier :</strong> Si tu as une matrice de 512 ports et que tu as besoin d'une 513ème caméra, tu es bloqué. Le système ne peut pas s'agrandir.</li>
-                                    </ul>
-                                </div>
-                                
-                                <div className="p-4 border border-ip/50 bg-slate-900 rounded-lg">
-                                    <h4 className="font-bold text-ip mb-2 text-lg">Le Nouveau Monde : Spine-Leaf (Est-Ouest)</h4>
-                                    <p className="text-sm mb-3">En IP, les serveurs, les EVS et les stations de montage échangent tous ensemble transversalement (Est-Ouest).</p>
-                                    <ul className="list-disc pl-5 space-y-2 text-sm text-gray-400">
-                                        <li><strong>La matrice est virtuelle :</strong> Elle est répartie sur tous les switchs informatiques du réseau de manière décentralisée.</li>
-                                        <li><strong>Scale-out (Évolutivité horizontale) :</strong> Tu ajoutes simplement un nouveau switch "Leaf" pour y brancher 40 nouvelles machines UHD, sans devoir remplacer le cœur du système.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </Accordion>
-
-                    <Accordion title="Anatomie du Spine-Leaf : Le Déterminisme avant tout" colorClass="text-ip" isOpenDefault={true}>
+                    <Accordion title="1. Topologie Spine-Leaf & Matériel Switch (Arista/Cisco)" colorClass="text-ip" isOpenDefault={true}>
                         <div className="space-y-4 text-sm text-gray-300">
-                            <p>C'est ici que l'IP d'entreprise devient de l'IP Broadcast. Pour concurrencer la fiabilité temporelle d'un câble SDI, le réseau informatique doit offrir une latence absolument fixe et prévisible. C'est le rôle du Spine-Leaf.</p>
+                            <p>Pour comprendre la révolution du ST 2110, il faut abandonner la vision de la matrice SDI unique et centralisée (qui devient un goulot d'étranglement fatal si elle tombe en panne ou si elle manque de ports). En IP, la matrice est virtuelle et distribuée sur un réseau de switchs informatiques.</p>
                             
                             <div className="grid gap-4 mt-2">
-                                <div className="bg-slate-800 p-4 rounded border-l-2 border-ip">
-                                    <h5 className="font-bold text-white mb-2 text-base">1. Les "Leafs" (Top-of-Rack / L'Accès)</h5>
-                                    <p className="text-gray-400 mb-2">Ce sont les switchs situés physiquement en haut des baies serveurs (ports SFP28 25GbE). Les caméras et tes stations de montage s'y branchent. <strong className="text-white">Règle d'architecture absolue : Deux Leafs ne sont JAMAIS reliés directement entre eux.</strong></p>
-                                    <p className="text-gray-400">S'ils l'étaient, le réseau informatique créerait des "chemins de traverse" pour les données. Or, un chemin imprévisible crée une latence imprévisible (jitter), ce qui détruit instantanément la synchronisation audiovisuelle.</p>
+                                <div className="bg-slate-800 p-4 rounded-lg border-l-2 border-ip">
+                                    <h5 className="font-bold text-white mb-2 text-base">Les "Leafs" (Switchs de Bordure / Accès)</h5>
+                                    <p className="mb-2 text-gray-400">Ce sont les switchs physiques installés en haut de tes baies (Top-of-Rack). Tes caméras, serveurs EVS et stations de montage y sont directement branchés. Ils constituent l'entrée du réseau (le Péage de l'autoroute).</p>
+                                    <ul className="list-disc pl-5 space-y-2 text-gray-400">
+                                        <li><strong className="text-white">Rôle IGMP :</strong> C'est le Leaf qui écoute ta station de montage quand elle demande à s'abonner à une caméra.</li>
+                                        <li><strong className="text-white">PTP Boundary Clock Hardware :</strong> Le Leaf intègre une puce spéciale. Il intercepte les milliers de requêtes de synchronisation des caméras à la place de l'horloge Grandmaster centrale. Il redistribue l'heure lui-même, agissant comme un bouclier pour protéger le Grandmaster de la saturation.</li>
+                                        <li><strong className="text-broadcast">Règle absolue :</strong> Deux Leafs ne sont JAMAIS reliés directement par un câble. S'ils l'étaient, le trafic prendrait des chemins aléatoires (Jitter), ce qui détruit la synchro vidéo.</li>
+                                    </ul>
                                 </div>
                                 
-                                <div className="bg-slate-800 p-4 rounded border-l-2 border-blue-400">
-                                    <h5 className="font-bold text-white mb-2 text-base">2. Les "Spines" (La Dorsale de Transit)</h5>
-                                    <p className="text-gray-400 mb-2">Ces switchs monstres (ports QSFP 100/400GbE) ne sont connectés <em>qu'aux Leafs</em>. Aucune caméra n'y est branchée. Chaque Leaf est relié physiquement à <strong>tous</strong> les Spines de l'infrastructure.</p>
-                                    <p className="text-gray-400">C'est la garantie de l'<strong>Équidistance</strong> : Pour aller d'une caméra (branchée sur le Leaf A) à ta station de montage (sur le Leaf B), le paquet IP fera toujours exactement <strong>3 sauts (Hops) : Leaf A &rarr; Spine &rarr; Leaf B</strong>. La latence est fixe, garantie et prévisible à la microseconde près. Le SDI est émulé à la perfection.</p>
-                                </div>
-
-                                <div className="bg-slate-800 p-4 rounded border-l-2 border-broadcast">
-                                    <h5 className="font-bold text-white mb-2 text-base">3. ECMP (Equal-Cost Multi-Path)</h5>
-                                    <p className="text-gray-400">Si un Leaf est connecté à 4 Spines différents par 4 câbles fibres, comment choisit-il son chemin ? En informatique d'entreprise classique (Spanning Tree), on désactiverait 3 câbles pour éviter une boucle fatale (tempête de broadcast). En Broadcast IP, on utilise le routage ECMP. Le routeur répartit la charge vidéo UHD simultanément sur les 4 câbles actifs. Si un technicien débranche un Spine par erreur, le trafic est instantanément et mathématiquement redistribué sur les 3 autres. C'est l'anti-fragilité par design.</p>
+                                <div className="bg-slate-800 p-4 rounded-lg border-l-2 border-blue-400">
+                                    <h5 className="font-bold text-white mb-2 text-base">Les "Spines" (La Dorsale de Transit)</h5>
+                                    <p className="mb-2 text-gray-400">Ce sont les switchs monstres (100G ou 400G) au cœur de l'installation. Aucune caméra n'y est branchée. Chaque Leaf est relié physiquement à TOUS les Spines de l'infrastructure.</p>
+                                    <ul className="list-disc pl-5 space-y-2 text-gray-400">
+                                        <li><strong className="text-white">L'Équidistance :</strong> Pour aller d'une caméra (Leaf A) à un moniteur (Leaf B), le paquet IP fera toujours exactement 3 sauts (Leaf &rarr; Spine &rarr; Leaf). La latence est fixe et mathématiquement prévisible. Le SDI est ainsi émulé.</li>
+                                        <li><strong className="text-white">Le Syndrome du seau d'eau (Deep Buffers Arista) :</strong> En télévision, un serveur d'habillage peut envoyer d'un coup une "vague" gigantesque de données vidéos (microburst). Si on utilisait un switch bureautique Netgear (qui a un petit "entonnoir" de mémoire), l'eau déborderait et les paquets tomberaient (image noire). Les Spines Broadcast (comme les Arista 7280R3) possèdent des Gigaoctets de <em>Deep Buffers</em> (mémoire tampon profonde) gérés par une architecture VoQ. Ils encaissent la vague, stockent les paquets une nanoseconde, et lissent le flux sans perdre un seul pixel.</li>
+                                        <li><strong className="text-white">Routage ECMP :</strong> Le Spine répartit la charge vidéo simultanément sur tous ses câbles optiques actifs. Si on arrache un câble, il bascule sur les autres sans interruption.</li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
                     </Accordion>
 
-                    <Accordion title="Le concept de Multicast & IGMPv3 (L'abonnement intelligent)" colorClass="text-video">
-                        <div className="space-y-4 text-gray-300 text-sm">
-                            <p>En VOD (Netflix), on utilise de l'<strong>Unicast</strong> : 1 serveur Netflix envoie un flux direct à 1 utilisateur. En ST 2110, si 10 monteurs et 5 régies veulent voir la même caméra 4K, utiliser l'Unicast obligerait la caméra à émettre 15 fois son flux de 10 Gbps (soit 150 Gbps !). Sa carte réseau exploserait.</p>
-                            <p>La solution : <strong>Le Multicast</strong>. La caméra n'émet son flux <em>qu'une seule fois</em> vers une adresse réseau "virtuelle" (ex: 239.100.0.1). C'est l'intelligence du réseau (les switchs Spine-Leaf) qui se charge de dupliquer les paquets au dernier moment, uniquement vers les ports des machines qui l'ont demandé.</p>
+                    <Accordion title="2. Le Débat : Blocking ou Non-Blocking ?" colorClass="text-yellow-500" isOpenDefault={true}>
+                        <div className="space-y-4 text-sm text-gray-300">
+                            <p>C'est une question piège d'ingénierie réseau de ton syllabus. Tout dépend du <strong>ratio d'Oversubscription</strong> entre les entrées du switch et ses sorties (Uplinks).</p>
                             
-                            <div className="bg-slate-800 p-4 rounded-lg mt-4 border-l-4 border-video">
-                                <h5 className="font-bold text-white mb-2">La mécanique en 2 étapes :</h5>
+                            <div className="grid md:grid-cols-2 gap-4 mt-2">
+                                <div className="bg-slate-800 p-4 rounded-lg border-l-2 border-green-500">
+                                    <h5 className="font-bold text-white mb-2">Réseau Non-Blocking (Ratio 1:1)</h5>
+                                    <p className="text-gray-400">La capacité des gros câbles de sortie est <em>égale ou supérieure</em> à la somme des petites entrées. <br/><br/><em>Exemple :</em> Un switch possède 40 caméras branchées à 10 Gbps (Capacité = 400 Gbps). Pour être non-bloquant, le switch DOIT posséder 4 câbles Uplink de 100 Gbps (400 Gbps total) remontant vers les Spines. <br/><strong>Conséquence :</strong> Même si les 40 caméras émettent à pleine puissance simultanément, aucun paquet vidéo ne sera mis en attente. C'est le standard Broadcast absolu.</p>
+                                </div>
+                                <div className="bg-slate-800 p-4 rounded-lg border-l-2 border-red-500">
+                                    <h5 className="font-bold text-white mb-2">Réseau Blocking (ex: Ratio 2:1 ou plus)</h5>
+                                    <p className="text-gray-400">La capacité de sortie est <em>inférieure</em> à l'entrée. <br/><br/><em>Exemple :</em> Le même switch de 40 caméras (400 Gbps entrant) n'a que 2 câbles de sortie de 100 Gbps (200 Gbps total). <br/><strong>Conséquence :</strong> Si toutes les caméras émettent en même temps, le switch doit stocker les paquets excédentaires dans ses mémoires tampons. S'ils débordent, les paquets sont détruits (drops). Acceptable en bureautique IT, catastrophique en télévision live.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </Accordion>
+
+                    <Accordion title="3. L'univers Multicast et l'IGMPv3 (L'abonnement intelligent)" colorClass="text-video" isOpenDefault={true}>
+                        <div className="space-y-4 text-sm text-gray-300">
+                            <p>En informatique classique (Unicast), un émetteur envoie un flux directement à un récepteur (comme un appel téléphonique). En télévision, on a un problème majeur : <strong>la multiplication des écrans.</strong> Si le réalisateur, l'ingénieur vision, et trois monteurs veulent regarder la même caméra UHD en Unicast, la caméra devrait générer 5 flux séparés. Sa carte réseau devrait expédier 50 Gbps ! C'est impossible.</p>
+                            
+                            <div className="bg-slate-800 p-4 rounded-lg border-l-2 border-ip">
+                                <h5 className="font-bold text-white mb-2">La Solution : Le Multicast et l'IGMP</h5>
+                                <p className="mb-2">Le Multicast, c'est comme une transmission radio. La caméra n'émet son flux <strong>qu'une seule fois</strong> sur le réseau, vers une adresse de "fréquence" virtuelle (ex: 239.100.0.1).</p>
+                                <p className="mb-2"><strong>L'IGMPv3 (Internet Group Management Protocol) est la télécommande qui te permet de régler ta radio.</strong></p>
                                 <ul className="list-disc pl-5 space-y-2 text-gray-400">
-                                    <li><strong className="text-white">IGMPv3 (Internet Group Management Protocol) :</strong> C'est la télécommande entre ton logiciel de montage et ton switch de baie (Leaf). Quand tu cliques sur une caméra, ton PC envoie un message IGMP : <em>"Abonne-moi à la chaîne vidéo 239.100.0.1 émise spécifiquement par l'IP source 172.16.5.5."</em> (SSM - Source-Specific Multicast).</li>
-                                    <li><strong className="text-white">PIM-SM (Protocol Independent Multicast) :</strong> Le langage entre les switchs (Leafs et Spines). Ils communiquent pour construire un "arbre" de distribution. Si personne dans la rédaction ne demande à voir la "Caméra 8", le switch d'entrée ne laisse même pas le signal vidéo 4K monter dans la colonne vertébrale (Spine), protégeant ainsi la bande passante globale de FTV.</li>
+                                    <li>Quand tu veux voir cette caméra, ton logiciel de montage envoie un message <strong>IGMP Join</strong> au switch de ta baie (le Leaf) : <em>"Salut le switch, je veux m'abonner à l'adresse 239.100.0.1, et je veux qu'elle provienne exactement de l'IP source de la Caméra 1"</em> (C'est l'IGMPv3 SSM - Source-Specific Multicast).</li>
+                                    <li>C'est le réseau informatique lui-même (les switchs) qui va se charger de <strong>dupliquer</strong> les paquets vidéo au dernier moment, uniquement vers le port physique de la machine du monteur.</li>
+                                    <li>Dès que tu fermes ton logiciel, ton PC envoie un message <strong>IGMP Leave</strong>. Le switch coupe immédiatement le flux vidéo vers ce port Ethernet, libérant la bande passante. L'intelligence est dans le réseau, plus dans la matrice.</li>
                                 </ul>
                             </div>
                         </div>
                     </Accordion>
                 </div>
-
-                <StrategicNote>
-                    Le but ultime de l'architecture Spine-Leaf est de tuer l'imprévisibilité IT, la première cause de stress lors d'un direct. Grâce à l'interdiction absolue de créer des "chemins de traverse" entre les machines et à l'IGMP qui filtre les flux inutiles, le processeur de ta machine de montage n'est jamais pollué par les données massives des autres plateaux.
-                </StrategicNote>
             </div>
         );
 
         const AddressingDeep = () => (
             <div className="space-y-6 fade-in">
-                <div className="glass-panel p-6 rounded-xl border-l-4 border-ip">
-                    <h3 className="text-2xl font-bold text-white mb-2">Anatomie : Adresse IP, Binaire & Masque</h3>
-                    <p className="text-gray-400 text-sm italic mb-6">Ne laisse plus personne t'intimider avec le jargon des sous-réseaux. Voici la mécanique fondamentale.</p>
+                <div className="glass-panel p-6 rounded-xl border-l-4 border-map">
+                    <h3 className="text-2xl font-bold text-white mb-4">Adressage IP & Isolation des Flux</h3>
                     
-                    <Accordion title="1. Comment est construite une adresse IP ?" colorClass="text-ip" isOpenDefault={true}>
+                    <Accordion title="1. Comment est construite une adresse IP (Le Binaire) ?" colorClass="text-ip" isOpenDefault={true}>
                         <div className="space-y-4 text-gray-300">
                             <p>Une adresse IPv4 n'est pas magique, c'est simplement une suite de <strong>32 interrupteurs (bits)</strong> allumés (1) ou éteints (0). Pour que les humains puissent la lire, on la coupe en 4 blocs de 8 bits (des <strong>octets</strong>).</p>
                             
@@ -249,7 +241,7 @@
                         </div>
                     </Accordion>
 
-                    <Accordion title="2. Le Masque de Sous-Réseau (Pourquoi un slash ?)" colorClass="text-ip">
+                    <Accordion title="2. Le Masque de Sous-Réseau (Le fameux Slash /24 et /16)" colorClass="text-ip" isOpenDefault={true}>
                         <div className="space-y-4 text-gray-300">
                             <p>Dans l'adresse 192.168.1.50, quelle partie indique le nom du quartier (le Réseau), et quelle partie indique la maison (la Machine) ? <strong>C'est le rôle du Masque.</strong></p>
                             
@@ -259,7 +251,7 @@
                                 
                                 <div className="space-y-4 border-l-2 border-video pl-4">
                                     <div>
-                                        <strong className="text-white">Le réseau de pilotage (Le "/24") :</strong><br/>
+                                        <strong className="text-white">Le petit réseau de pilotage (Le "/24") :</strong><br/>
                                         Masque : <code className="text-video bg-black px-1 rounded">255.255.255.0</code><br/>
                                         En binaire : <code className="text-gray-400 bg-black px-1 rounded text-xs break-all">11111111.11111111.11111111.00000000</code><br/>
                                         <p className="text-sm mt-1">Il y a exactement <strong>24</strong> bits allumés (8+8+8). D'où la notation en Slash : "/24".<br/>
@@ -299,423 +291,304 @@
                         </div>
                     </Accordion>
 
-                    <div className="mt-8 space-y-6">
-                        <h4 className="text-xl font-bold text-white border-b border-gray-700 pb-2">Séparation des flux : L'hygiène absolue du réseau</h4>
-                        <p className="text-sm text-gray-400 mb-4">Mélanger les données d'une page Web avec de la vidéo UHD non-compressée provoquerait des micro-coupures immédiates (des "Broadcast Storms"). L'architecture broadcast impose une ségrégation physique (câbles différents) ou logique (VLANs stricts).</p>
-                        
-                        <Accordion title="Le Réseau de Management (OOB - Out-Of-Band)" colorClass="text-gray-400">
-                            <div className="space-y-3 text-sm text-gray-300">
-                                <div className="flex items-center gap-2 mb-2 font-mono text-gray-400 bg-black/40 p-2 rounded w-fit">
-                                    <span>Ports: 1GbE (RJ45)</span> | <span>Plage IP type: 10.100.x.x /24</span>
-                                </div>
-                                <p>C'est le réseau "informatique classique". Absolument aucune image vidéo n'y transite.</p>
-                                <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong>Ce qui y circule :</strong> Le protocole d'orchestration NMOS, les requêtes HTTP (interface web des machines), les pings, Ember+.</li>
-                                    <li><strong>Le principe de l'OOB :</strong> "Out-of-Band" signifie que si l'autoroute vidéo principale (100G) s'effondre totalement, l'ingénieur a toujours accès aux machines via ce petit réseau parallèle 1GbE pour les redémarrer. C'est le système nerveux de secours. Si on branche par erreur un Mac téléchargeant une mise à jour sur le réseau Média, on sature un port et l'image TV saute. La séparation est donc vitale.</li>
-                                </ul>
-                            </div>
-                        </Accordion>
-
-                        <Accordion title="Le Réseau de Synchronisation (PTP ST 2059-2)" colorClass="text-ptp">
-                            <div className="space-y-3 text-sm text-gray-300">
-                                <div className="flex items-center gap-2 mb-2 font-mono text-ptp bg-black/40 p-2 rounded w-fit">
-                                    <span>Trafic: In-Band (Mélangé)</span> | <span>QoS: DSCP 46 (Expedited Forwarding)</span>
-                                </div>
-                                <p>L'horloge PTP. Ces petits paquets circulent dans les mêmes fibres optiques que la vidéo (In-Band), mais bénéficient d'un passe-droit absolu.</p>
-                                <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong>Priorité Absolue (QoS DSCP 46) :</strong> Pour que l'horloge reste précise à la nanoseconde, ses paquets ne doivent <em>jamais</em> attendre dans la file d'attente d'un switch. Le tag "DSCP 46" est un gyrophare d'ambulance : quand le switch Arista voit ce tag, il met la vidéo 4K sur le bas-côté pendant 1 microseconde et laisse passer le PTP en premier.</li>
-                                </ul>
-                            </div>
-                        </Accordion>
-
-                        <Accordion title="ST 2022-7 : La Redondance Red/Blue & Hitless Merge" colorClass="text-red-400" isOpenDefault={true}>
-                            <div className="space-y-4">
-                                <p className="text-sm text-gray-300">
-                                    En direct, on n'a pas le droit à l'erreur informatique. Le <strong>ST 2022-7 (Seamless Protection Switching)</strong> est l'assurance-vie du Broadcaster.
-                                </p>
-                                <ul className="list-disc pl-5 space-y-2 text-sm text-gray-400">
-                                    <li>L'émetteur (la caméra) génère chaque paquet IP (vidéo/audio) <strong>en double exemplaire strict</strong>.</li>
-                                    <li>L'exemplaire A part sur le réseau Spine-Leaf <strong>Rouge</strong> (ex: 172.<span className="text-red-400 font-bold">16</span>.x.x).</li>
-                                    <li>Le clone B part sur le réseau Spine-Leaf <strong>Bleu</strong> (ex: 172.<span className="text-blue-400 font-bold">17</span>.x.x) - une infrastructure de switchs physiquement séparée.</li>
-                                </ul>
-                                <div className="p-3 bg-slate-800 rounded border-l-2 border-red-500 text-sm">
-                                    <strong className="text-white">Le Hitless Merge :</strong> Ta carte de montage reçoit les deux fibres en temps réel. S'il lui manque le paquet vidéo n°45 sur la fibre Rouge (câble écrasé par un roadcase), la puce pioche instantanément le clone n°45 sur la fibre Bleu, grâce au marqueur temporel RTP. <strong>La perte est mathématiquement annulée, l'image ne saute pas.</strong>
-                                </div>
-                            </div>
-                        </Accordion>
-                    </div>
-
-                </div>
-            </div>
-        );
-
-        const TopologiesDeep = () => (
-            <div className="space-y-6 fade-in">
-                <p className="text-gray-300 text-lg mb-6">
-                    Le ST 2110 a transformé la façon de concevoir un bâtiment ou une captation. L'abolition des distances physiques entre la source et le traitement révolutionne les workflows.
-                </p>
-                <div className="space-y-8">
+                    <h4 className="text-xl font-bold text-white border-b border-gray-700 pb-2 mt-8 mb-4">Séparation des flux : L'hygiène absolue du réseau</h4>
+                    <p className="text-sm text-gray-400 mb-4">Mélanger les données d'une page Web avec de la vidéo UHD non-compressée provoquerait des micro-coupures immédiates (des "Broadcast Storms"). L'architecture broadcast impose une ségrégation physique (câbles différents) ou logique (VLANs stricts).</p>
                     
-                    {/* CONFIG 1: LA RÉGIE */}
-                    <div className="glass-panel p-6 rounded-xl border-l-4 border-ip">
-                        <h4 className="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">1. La Régie Centrale (Nodal IP)</h4>
-                        <div className="flex flex-col md:flex-row gap-6">
-                            <div className="md:w-1/3 shrink-0">
-                                <div className="w-full h-full min-h-[140px] bg-slate-900 rounded-lg border border-slate-700 flex flex-col items-center justify-center p-3 text-center text-xs text-gray-400 shadow-inner">
-                                    <div className="font-black text-ip mb-2 text-sm uppercase">Core Spine</div>
-                                    <div>2x Arista 100G/400G</div>
-                                    <div className="my-2 text-gray-500 font-bold">&darr; &uarr;</div>
-                                    <div>Leafs (Cam, Audio, Serveurs)</div>
-                                </div>
+                    <Accordion title="Le Réseau de Management (OOB - Out-Of-Band)" colorClass="text-gray-400" isOpenDefault={true}>
+                        <div className="space-y-3 text-sm text-gray-300">
+                            <div className="flex items-center gap-2 mb-2 font-mono text-gray-400 bg-black/40 p-2 rounded w-fit">
+                                <span>Ports: 1GbE (RJ45)</span> | <span>Plage IP type: 10.100.x.x /24</span>
                             </div>
-                            <div className="md:w-2/3">
-                                <p className="text-sm text-gray-300 mb-2">Le modèle pur "Intra-muros". Tous les équipements parlent du ST 2110 pur non-compressé. Les débits internes sont colossaux (des Térabits par seconde sur le Spine).</p>
-                                <Accordion title="Deep Dive : Le routage des Essences dé-multiplexées" colorClass="text-ip">
-                                    <p className="text-sm text-gray-300">
-                                        En SDI, si l'ingénieur du son veut régler le micro d'une caméra, il doit router le lourd câble vidéo (3G-SDI) vers un "dés-embeddeur" matériel, extraire le son AES, puis l'envoyer à sa console. 
-                                        <br/><br/>
-                                        En IP 2110, la caméra crache la vidéo lourde sur l'IP Multicast 239.120.x.x et le son léger sur 239.130.x.x. L'ingénieur du son tape simplement l'IP 239.130.x.x sur sa console réseau (ex: Calrec, Lawo). Il récupère le son instantanément, <strong>sans jamais toucher au flux vidéo de 10 Gbps</strong>. C'est l'essence même de l'architecture IP.
-                                    </p>
-                                </Accordion>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* CONFIG 2: TERRAIN NEWS / ENG */}
-                    <div className="glass-panel p-6 rounded-xl border-l-4 border-yellow-500">
-                        <h4 className="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">2. Tournage Terrain News (ENG) & Lien Post-Prod</h4>
-                        <div className="flex flex-col md:flex-row gap-6">
-                            <div className="md:w-1/3 shrink-0">
-                                <div className="w-full h-full min-h-[140px] bg-slate-900 rounded-lg border border-slate-700 flex flex-col items-center justify-center p-3 text-center text-xs text-gray-400 shadow-inner">
-                                    <div className="font-black text-yellow-500 mb-2 text-sm uppercase">Journaliste JRI</div>
-                                    <div>Cam + Sac à Dos 4G/5G</div>
-                                    <div className="my-2 text-yellow-500 font-bold uppercase tracking-widest bg-yellow-900/30 px-2 py-1 rounded border border-yellow-500/50">Flux SRT / Bonded</div>
-                                    <div>&darr; Récepteur Nodal IP</div>
-                                </div>
-                            </div>
-                            <div className="md:w-2/3">
-                                <p className="text-sm text-gray-300 mb-2">Comment injecter un signal "News" imprévisible tourné en pleine rue, dans l'écosystème ST 2110 ultra-rigide du diffuseur ?</p>
-                                <Accordion title="La passerelle SRT & Le Workflow d'Édition" colorClass="text-yellow-500" isOpenDefault={true}>
-                                    <ul className="list-disc pl-5 space-y-3 text-sm text-gray-300">
-                                        <li><strong>La captation :</strong> Le JRI (Journaliste Reporter d'Images) utilise une caméra connectée à un transmetteur cellulaire (ex: LiveU, Aviwest, ou simple encodeur SRT) via les réseaux 4G/5G publics. Le signal est fortement compressé (H.264/HEVC) pour survivre à la connexion instable.</li>
-                                        <li><strong>L'Ingest Nodal :</strong> À Paris ou en station régionale, un "Gateway" (Passerelle/Décodeur) reçoit ce flux SRT via Internet. C'est ce Gateway qui fait la magie : il décompresse le signal et le transforme localement en <strong>vrai flux ST 2110 non-compressé</strong> (-20 et -30) et l'annonce sur le réseau Spine-Leaf via NMOS.</li>
-                                        <li><strong>La magie du "Grow-in-Edit" :</strong> Dès que le flux apparaît sur le réseau 2110, la salle de montage (Premiere Pro / EVS) peut s'y abonner. Le monteur commence à dérusher et monter les images de l'émeute ou du discours <em>alors même que le journaliste continue de filmer dans la rue</em>. Latence totale de bout en bout : à peine 2 secondes.</li>
-                                    </ul>
-                                </Accordion>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* CONFIG 3: REMI SPORT */}
-                    <div className="glass-panel p-6 rounded-xl border-l-4 border-video">
-                        <h4 className="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">3. Remote Production Haute Qualité (REMI / Sport)</h4>
-                        <div className="flex flex-col md:flex-row gap-6">
-                            <div className="md:w-1/3 shrink-0">
-                                <div className="w-full h-full min-h-[140px] bg-slate-900 rounded-lg border border-slate-700 flex flex-col items-center justify-center p-3 text-center text-xs text-gray-400 shadow-inner">
-                                    <div className="font-black text-video mb-2 text-sm uppercase">Stade / Événement</div>
-                                    <div>Caméras IP &rarr; Switch Leaf</div>
-                                    <div className="my-2 text-blue-500 font-bold uppercase tracking-widest bg-blue-900/30 px-2 py-1 rounded border border-blue-500/50">Ligne Fibre Louée</div>
-                                    <div>&darr; Vers Diffuseur Central</div>
-                                </div>
-                            </div>
-                            <div className="md:w-2/3">
-                                <p className="text-sm text-gray-300 mb-2">Contrairement au "News" en 4G instable, ici on loue une ligne fibre privée. L'objectif : ne plus envoyer de car-régie de 30 tonnes avec 50 personnes à l'autre bout de la France.</p>
-                                <Accordion title="Deep Dive : JPEG-XS (ST 2110-22) et FEC" colorClass="text-video">
-                                    <ul className="list-disc pl-5 space-y-2 text-sm text-gray-300">
-                                        <li><strong>ST 2110-22 (JPEG-XS) :</strong> Envoyer 15 caméras 4K non-compressées (12 Gbps chacune) par une ligne louée coûterait des millions. Le standard JPEG-XS permet une compression "Mezzanine" mathématique de 10:1 (Un flux 4K passe à 1.2 Gbps). Visuellement identique à l'original (Lossless visuel), avec une latence quasi-nulle (&lt; 1ms).</li>
-                                        <li><strong>SMPTE 2022-1 / 2022-5 (FEC) :</strong> Forward Error Correction. Si on perd un paquet sur la longue route entre Marseille et Paris, on n'a pas le temps de demander à la caméra de le renvoyer. Le FEC ajoute des paquets mathématiques (Parité) permettant au récepteur de reconstruire de toutes pièces un paquet perdu à la volée.</li>
-                                    </ul>
-                                </Accordion>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* CONFIG 4: MONTAGE POST-PROD */}
-                    <div className="glass-panel p-6 rounded-xl border-l-4 border-broadcast">
-                        <h4 className="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">4. La Salle de Montage : Le Hub Collaboratif Ultime</h4>
-                        <div className="flex flex-col md:flex-row gap-6">
-                            <div className="md:w-1/3 shrink-0">
-                                <div className="w-full h-full min-h-[140px] bg-slate-900 rounded-lg border border-slate-700 flex flex-col items-center p-3 text-center text-xs text-gray-400 shadow-inner">
-                                    <div className="font-black text-broadcast mb-4 text-sm uppercase">Station de Post-Prod</div>
-                                    <div className="w-full space-y-2">
-                                        <div className="bg-slate-800 p-2 rounded border border-slate-600">Logiciel (NLE) + SmartNIC 25G</div>
-                                        <div className="text-broadcast font-bold text-[10px]">&uarr;&darr; Flux Bidirectionnel IP</div>
-                                        <div className="bg-slate-800 p-2 rounded border border-slate-600 flex justify-between px-4">
-                                            <span>Vers Régie</span> <span>Vers NAS</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="md:w-2/3">
-                                <p className="text-sm text-gray-300 mb-2">En IP, la salle de montage n'est plus une île isolée fonctionnant en différé. Le réseau fait sauter le goulot d'étranglement de l'export de fichiers.</p>
-                                
-                                <Accordion title="Deep Dive : Collaboration Temps Réel (Terrain & Régie)" colorClass="text-broadcast" isOpenDefault={true}>
-                                    <div className="space-y-4 text-sm text-gray-300">
-                                        <p>Grâce à des cartes SmartNIC et aux plugins IP (pour Premiere Pro ou Resolve), le logiciel de montage lit et génère des flux <strong>Multicast ST 2110 natifs</strong>. Les possibilités explosent :</p>
-                                        <ul className="list-disc pl-5 space-y-3">
-                                            <li><strong className="text-white">Le Montage en Direct (Grow-in-Edit Multicast) :</strong> Le monteur n'attend plus la fin du match ou l'ingest sur le serveur central. Il s'abonne <em>directement</em> au flux multicast de la Caméra 3 du stade (ST 2110-20) qui arrive via la passerelle réseau. Il peut commencer à monter un résumé alors que l'événement se déroule, sans surcharger les disques durs d'un NAS (le flux est en RAM/GPU).</li>
-                                            <li><strong className="text-white">La fin du "Render & Export" (Playout IP) :</strong> C'est la révolution majeure. Le réalisateur en régie finale réclame un sujet urgent. Le monteur n'a plus besoin de faire un export MP4/MXF, de le copier sur un serveur de diffusion EVS, et d'attendre. Le monteur appuie sur "Play" dans sa timeline Premiere. Le logiciel génère instantanément un flux vidéo ST 2110 sur le réseau IP. La console de mixage du réalisateur (Vision Mixer) capte ce flux IP comme n'importe quelle autre caméra en direct. Gain de temps : 100%.</li>
-                                            <li><strong className="text-white">Partage des ressources (L'Avantage Multicast) :</strong> Si 10 salles de montages veulent "monitorer" la même conférence de presse en direct, en informatique classique, cela créerait 10 flux vidéos lourds qui mettraient le serveur à genoux. En Multicast IGMP, le réseau ne génère qu'<em>un seul flux</em> qui est dupliqué par les switchs Spine/Leaf au dernier moment. La charge serveur reste à 1.</li>
-                                        </ul>
-                                    </div>
-                                </Accordion>
-
-                                <Accordion title="Deep Dive : Le défi de l'horloge PTP en Post-Prod" colorClass="text-broadcast">
-                                    <p className="text-sm text-gray-300">
-                                        Si tu utilises une carte réseau SmartNIC, ton PC devient un nœud Broadcast à part entière. Il doit donc s'asservir à l'horloge Grandmaster PTP.
-                                    </p>
-                                    <p className="text-sm text-gray-400 mt-2">
-                                        Windows/macOS ne sont pas des systèmes "temps-réel" ("Non-RTOS"). Leurs horloges internes "glissent". La SmartNIC matérielle (ex: NVIDIA ConnectX) possède sa propre horloge PTP (Hardware Timestamping) qui va court-circuiter l'horloge de l'OS. C'est essentiel pour éviter les dérives (drift) de synchronisation labiale entre ton image (Essence -20) et ton son (Essence -30) lors de la lecture d'une timeline de 2 heures.
-                                    </p>
-                                </Accordion>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        );
-
-        const HardwareDeep = () => (
-            <div className="space-y-6 fade-in">
-                <p className="text-gray-300 text-lg">
-                    L'écosystème matériel ST 2110 a rebattu les cartes. Les acteurs historiques (Sony, EVS, Grass Valley) cohabitent désormais avec des géants de la data IT pure. Comprendre "qui fait quoi" est essentiel.
-                </p>
-                
-                <h4 className="text-xl font-bold text-white border-b border-gray-700 pb-2 mt-8 mb-4 flex items-center gap-2"><IconNetwork/> 1. Nodal & Cœur de Réseau (Le Moteur)</h4>
-                <div className="grid gap-6">
-                    <Accordion title="Switchs Core & Edge (Arista Networks) : Pourquoi pas un switch de bureau ?" colorClass="text-ip" isOpenDefault={true}>
-                        <div className="space-y-4 text-sm text-gray-300">
-                            <p>Arista domine les cœurs de grille IP Broadcast. Mais pourquoi FTV dépense des dizaines de milliers d'euros dans un switch Arista plutôt que d'acheter un gros switch Netgear ou HP d'entreprise ? Tout se résume à deux points critiques :</p>
-                            <ul className="list-disc pl-5 space-y-4">
-                                <li>
-                                    <strong className="text-white text-base">1. "Le syndrome du seau d'eau" (Les Deep Buffers) :</strong><br/>
-                                    En informatique classique, les données voyagent par petits paquets fluides. En vidéo 4K, un serveur d'habillage peut envoyer d'un coup une "vague" gigantesque de données (une rafale ou <em>microburst</em>). 
-                                    <br/><span className="text-gray-400">Si tu jettes un grand seau d'eau dans un petit entonnoir (le petit buffer mémoire d'un switch Netgear), ça déborde. Les paquets tombent par terre, ton image a des gros carrés verts (drops). Un switch Arista possède <strong>des Gigaoctets de mémoire tampon (Deep Buffers)</strong>. Son "entonnoir" est immense : il encaisse la grosse vague d'un coup, la stocke une nanoseconde, et la fait couler de manière fluide et régulière vers la sortie. Zéro perte de pixel.</span>
-                                </li>
-                                <li>
-                                    <strong className="text-white text-base">2. Le Bouclier PTP (Boundary Clock) :</strong><br/>
-                                    L'horloge centrale (Grandmaster) donne l'heure à la microseconde près. Mais si 1000 caméras demandent l'heure au Grandmaster en même temps, il sature et plante. 
-                                    <br/><span className="text-gray-400">Les switchs Arista intègrent des puces matérielles spéciales (Boundary Clock). Le switch demande l'heure au Grandmaster <em>une seule fois</em>, puis il prend le relais et distribue lui-même l'heure à toutes les caméras qui sont branchées sur lui. Il agit comme un pare-feu qui protège l'horloge centrale.</span>
-                                </li>
+                            <p>C'est le réseau "informatique classique". Absolument aucune image vidéo n'y transite.</p>
+                            <ul className="list-disc pl-5 space-y-2">
+                                <li><strong>Ce qui y circule :</strong> Le protocole d'orchestration NMOS, les requêtes HTTP (interface web des machines), les pings, Ember+.</li>
+                                <li><strong>Le principe de l'OOB :</strong> "Out-of-Band" signifie que si l'autoroute vidéo principale (100G) s'effondre totalement, l'ingénieur a toujours accès aux machines via ce petit réseau parallèle 1GbE pour les redémarrer. C'est le système nerveux de secours. Si on branche par erreur un Mac téléchargeant une mise à jour sur le réseau Média, on sature un port et l'image TV saute. La séparation est donc vitale.</li>
                             </ul>
                         </div>
                     </Accordion>
 
-                    <Accordion title="L'Orchestrateur SDN (Lawo VSM) & La magie du NMOS" colorClass="text-yellow-500" isOpenDefault={true}>
+                    <Accordion title="Le Réseau de Synchronisation (PTP ST 2059-2)" colorClass="text-ptp" isOpenDefault={true}>
+                        <div className="space-y-3 text-sm text-gray-300">
+                            <div className="flex items-center gap-2 mb-2 font-mono text-ptp bg-black/40 p-2 rounded w-fit">
+                                <span>Trafic: In-Band (Mélangé)</span> | <span>QoS: DSCP 46 (Expedited Forwarding)</span>
+                            </div>
+                            <p>L'horloge PTP. Ces petits paquets circulent dans les mêmes fibres optiques que la vidéo (In-Band), mais bénéficient d'un passe-droit absolu.</p>
+                            <ul className="list-disc pl-5 space-y-2">
+                                <li><strong>Priorité Absolue (QoS DSCP 46) :</strong> Pour que l'horloge reste précise à la nanoseconde, ses paquets ne doivent <em>jamais</em> attendre dans la file d'attente d'un switch. Le tag "DSCP 46" est un gyrophare d'ambulance : quand le switch Arista voit ce tag, il met la vidéo 4K sur le bas-côté pendant 1 microseconde et laisse passer le PTP en premier.</li>
+                            </ul>
+                        </div>
+                    </Accordion>
+                </div>
+            </div>
+        );
+
+        const NormsEssences = () => (
+            <div className="space-y-6 fade-in">
+                <div className="glass-panel p-6 rounded-xl border-l-4 border-video">
+                    <h3 className="text-2xl font-bold text-white mb-4">Normes & Essences (Le Moteur 2110)</h3>
+
+                    <Accordion title="Lexique des Normes : Que veulent dire les tirets (-20, -7) ?" colorClass="text-white" isOpenDefault={true}>
                         <div className="space-y-4 text-sm text-gray-300">
-                            <p>Le Software Defined Network (SDN, comme Lawo VSM ou EVS Cerebrum) est le <strong>logiciel chef d'orchestre</strong>. C'est l'interface tactile que tu as devant toi en régie. Son but absolu : cacher à l'humain toutes les adresses IP complexes en utilisant le standard <strong>NMOS</strong>.</p>
+                            <p>Le ST 2110 n'est pas un standard unique, c'est une famille de documents (une suite). Au lieu d'avoir un énorme câble SDI contenant tout, chaque élément (essence) a sa propre norme et voyage dans ses propres paquets IP séparés.</p>
+                            <div className="grid md:grid-cols-2 gap-4">
+                                <div className="bg-slate-800 p-4 rounded border-l-4 border-red-500">
+                                    <strong className="text-white text-base">ST 2022-7 (La Survie / Redondance)</strong>
+                                    <p className="mt-1 text-gray-400">Le syllabus pose la question : "La norme ST 2022 est-elle encore d'actualité ?". Oui, pour sa partie -7 ! C'est le standard de redondance (Hitless Merge). La caméra envoie deux flux IP identiques : un sur le réseau ROUGE, un sur le réseau BLEU (physiquement isolés). Si un technicien arrache le câble Rouge, la carte réseau de réception pioche instantanément le paquet manquant sur le câble Bleu. Zéro perte, l'image ne saute pas. C'est l'assurance-vie du direct.</p>
+                                </div>
+                                <div className="bg-slate-800 p-4 rounded border-l-4 border-ptp">
+                                    <strong className="text-white text-base">ST 2110-10 (Le Chef d'Orchestre)</strong>
+                                    <p className="mt-1 text-gray-400">C'est la norme de synchronisation système. Elle stipule comment on utilise le PTP (Precision Time Protocol) pour remplacer l'ancien Genlock/Blackburst et aligner les flux.</p>
+                                </div>
+                                <div className="bg-slate-800 p-4 rounded border-l-4 border-video">
+                                    <strong className="text-white text-base">ST 2110-20 (La Vidéo Lourde)</strong>
+                                    <p className="mt-1 text-gray-400">C'est le transport de la <strong>Vidéo Non-Compressée</strong>. C'est elle qui crée les problèmes de charge informatique. En 1080p50, on est autour de 2,5 Gbps. En UHD, on dépasse les 10 Gbps d'un coup. Les pixels bruts sont alignés et découpés dans des paquets UDP.</p>
+                                </div>
+                                <div className="bg-slate-800 p-4 rounded border-l-4 border-video">
+                                    <strong className="text-white text-base">ST 2110-22 (La Vidéo Compressée)</strong>
+                                    <p className="mt-1 text-gray-400">La variante pour les transmissions longue distance. Elle utilise la compression <strong>JPEG-XS</strong> (très légère, sans perte visuelle) pour diviser la bande passante par 10. Indispensable pour relier un stade de sport au studio central sans payer des fortunes en fibres optiques.</p>
+                                </div>
+                                <div className="bg-slate-800 p-4 rounded border-l-4 border-audio">
+                                    <strong className="text-white text-base">ST 2110-30 (Le Son PCM)</strong>
+                                    <p className="mt-1 text-gray-400">Le transport de l'Audio PCM. C'est en fait une copie quasi conforme du standard <strong>AES67</strong>. Le son est transparent et non compressé.</p>
+                                </div>
+                                <div className="bg-slate-800 p-4 rounded border-l-4 border-gray-400">
+                                    <strong className="text-white text-base">ST 2110-40 (Les Métadonnées)</strong>
+                                    <p className="mt-1 text-gray-400">C'est l'équivalent de l'espace VANC (Vertical Ancillary Data) en SDI. On y fait passer le Timecode, les sous-titres, et le signalement HDR.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </Accordion>
+
+                    <Accordion title="Comprendre le Grand Master et la Synchro PTP" colorClass="text-ptp" isOpenDefault={true}>
+                        <div className="space-y-4 text-sm text-gray-300">
+                            <p>En SDI, on tirait un câble coaxial de "Genlock" depuis un générateur vers toutes les caméras du plateau. Le signal de Genlock était un bête "top" électrique répétitif qui forçait toutes les caméras à balayer l'image exactement en même temps. Sans ça, le mélangeur vidéo produisait des flashs noirs au changement de plan.</p>
                             
-                            <div className="space-y-4 bg-black/40 p-4 rounded border-l-2 border-yellow-500">
-                                <div>
-                                    <strong className="text-white text-base">Le problème avant le NMOS :</strong>
-                                    <p className="text-gray-400">En informatique classique, quand tu branches une imprimante, il faut lui taper une adresse IP, dire au PC où elle est, installer un driver. Inimaginable en direct avec 50 caméras !</p>
-                                </div>
-                                
-                                <div className="border-t border-gray-700 pt-3">
-                                    <strong className="text-white text-base">NMOS IS-04 (Le Plug & Play de la TV) :</strong><br/> 
-                                    <p className="text-gray-400">Tu sors une caméra IP de son flycase et tu la branches au mur (sur le switch). Instantanément, la caméra crie sur le réseau : <em>"Salut, je suis la Caméra Grue 3, je fabrique de l'image UHD et du son"</em>. Le logiciel Lawo (l'annuaire) entend ça et rajoute "Caméra Grue 3" dans sa liste. Le réalisateur la voit apparaître sur son écran tactile sans qu'aucun technicien n'ait tapé une adresse IP.</p>
-                                </div>
-                                
-                                <div className="border-t border-gray-700 pt-3">
-                                    <strong className="text-white text-base">NMOS IS-05 (Le Standardiste / Connection) :</strong><br/>
-                                    <p className="text-gray-400">Le réalisateur veut voir cette fameuse "Caméra Grue 3" sur son moniteur de gauche. Il appuie sur le bouton tactile. Le logiciel Lawo traduit cet appui humain en ordre réseau : il envoie un message informatique (IS-05) au moniteur en lui disant <em>"Abonne-toi au flux Multicast de la grue"</em>. Le moniteur s'exécute, l'image apparaît.</p>
-                                </div>
+                            <p>En IP, c'est totalement différent. On n'utilise pas un "top" électrique, on utilise l'heure absolue à la nanoseconde près. C'est le rôle du <strong>Precision Time Protocol (PTP - IEEE 1588)</strong>.</p>
+
+                            <div className="bg-slate-800 p-4 rounded-lg border-l-2 border-ptp mt-4">
+                                <h5 className="font-bold text-white mb-2">Le Grandmaster Clock (L'horloge Mère)</h5>
+                                <p className="mb-2">Le Grandmaster est un boîtier matériel installé dans le nodal. Il possède une antenne GPS sur le toit. Il récupère l'heure atomique des satellites (le Temps Atomique International - TAI). Il envoie ensuite des paquets réseaux contenant cette heure absolue à toutes les machines du bâtiment.</p>
+                                <p className="mb-2">Chaque caméra inscrit cette heure absolue (Timestamp) sur chaque image qu'elle produit. Arrivées dans le mélangeur ou ta station de montage, les images sont parfaitement recollées car elles partagent le même tampon horaire. Le décalage labial n'existe plus.</p>
                             </div>
                         </div>
                     </Accordion>
 
-                    <Accordion title="Gateways & Processing (EVS Neuron / TAG VS) : Les convertisseurs" colorClass="text-broadcast" isOpenDefault={true}>
+                    <Accordion title="Rappel Audio pour les Monteurs : L'AES67 et la révolution du son" colorClass="text-audio" isOpenDefault={true}>
                         <div className="space-y-4 text-sm text-gray-300">
-                            <p>Dans un bâtiment, tout n'est pas encore 100% IP. Il reste de vieilles caméras SDI, des vieux moniteurs. Il faut des "traducteurs" très puissants pour lier les deux mondes.</p>
-                            <ul className="list-disc pl-5 space-y-4">
-                                <li>
-                                    <strong className="text-white text-base">Le Caméléon Électronique (La lame EVS Neuron) :</strong><br/>
-                                    <p className="text-gray-400">C'est le standard chez France TV. Une "lame" est une carte électronique géante sans processeur classique (pas de puce Intel ou AMD), mais avec un <strong>FPGA</strong> (une puce reconfigurable à l'infini). <br/>
-                                    - Le Lundi, l'ingénieur injecte un programme "Gateway" : la lame devient un énorme adaptateur qui avale 32 gros câbles coaxiaux SDI et les crache proprement en fibre optique IP ST 2110.<br/>
-                                    - Le Mardi, on change le programme : la même lame devient un convertisseur couleur qui transforme en direct la vidéo SDR en HDR avec une latence quasi nulle (le signal traverse l'électronique directement, sans attendre de calcul d'ordinateur).</p>
-                                </li>
-                                <li>
-                                    <strong className="text-white text-base">La révolution du Multiviewer (TAG Video Systems) :</strong><br/>
-                                    <p className="text-gray-400">Avant, un Multiviewer (la mosaïque d'écrans en régie) était une énorme armoire pleine de cartes chauffantes. En IP, TAG Video Systems fait ça avec un simple logiciel ! On l'installe sur un serveur Dell standard. Le logiciel "s'abonne" aux dizaines de flux IP des caméras du réseau, dessine la mosaïque avec le processeur graphique du serveur, et renvoie la mosaïque finale sur le réseau pour l'afficher sur les grands écrans TV. C'est l'informatique pure qui remplace le matériel lourd.</p>
-                                </li>
-                            </ul>
-                        </div>
-                    </Accordion>
-                </div>
-
-                <h4 className="text-xl font-bold text-white border-b border-gray-700 pb-2 mt-8 mb-4 flex items-center gap-2"><IconCode/> 2. Le Terrain : Tournage, News & REMI</h4>
-                <div className="grid gap-6">
-                    <Accordion title="Captation Légère (ENG) & Gateways SRT (Haivision / LiveU)" colorClass="text-yellow-500">
-                        <div className="space-y-4 text-sm text-gray-300">
-                            <p>Intégrer une captation mobile (par réseau public 4G/5G/Internet) dans un écosystème ST 2110 ultra-rigide est le plus grand défi moderne pour les rédactions (News).</p>
-                            <ul className="list-disc pl-5 space-y-3">
-                                <li><strong>L'émission depuis la rue :</strong> Le JRI utilise un sac à dos LiveU, TVU, ou un encodeur Haivision Makito branché en sortie de sa caméra. Le signal est compressé fortement (H.264/HEVC) et envoyé via le protocole robuste <strong>SRT (Secure Reliable Transport)</strong> qui compense les pertes de la 4G.</li>
-                                <li><strong>Le Récepteur / Gateway Nodal :</strong> Au siège de France TV, un serveur matériel (Makito Decoder ou LiveU Server) réceptionne ce flux SRT. Sa mission : décompresser la vidéo et générer un "vrai" flux ST 2110 non-compressé (-20, -30, -40), l'horodater avec le PTP du bâtiment, et l'injecter sur le réseau Spine-Leaf. Dès lors, ce signal tourné dans la rue au smartphone ou à la petite caméra devient accessible instantanément pour toutes les salles de montage du bâtiment.</li>
-                            </ul>
-                        </div>
-                    </Accordion>
-
-                    <Accordion title="Sports & REMI : Les Stageboxes IP (Riedel MediorNet)" colorClass="text-video">
-                        <div className="space-y-4 text-sm text-gray-300">
-                            <p>Pour le sport, on ne veut pas compresser en H.265 (trop de latence, perte de fluidité). On loue une fibre noire (Dark Fiber) ou une ligne télécom à haut débit entre le stade et Paris.</p>
-                            <ul className="list-disc pl-5 space-y-3">
-                                <li><strong>Les Stageboxes (ex: Riedel MicroN UHD) :</strong> Disposés autour du terrain de foot, ces petits boîtiers récoltent les signaux SDI des caméras, l'audio des micros, et les ordres d'intercom.</li>
-                                <li><strong>Le transport JPEG-XS (ST 2110-22) :</strong> Les boîtiers compressent l'image 4K avec un ratio très léger (10:1) appelé JPEG-XS. L'image passe de 12 Gbps à 1,2 Gbps. Visuellement sans aucune perte (Lossless), et surtout avec une latence de l'ordre de quelques millisecondes (le temps du trajet de la lumière dans la fibre). Le réalisateur à Paris pilote les caméras du stade de Marseille comme si elles étaient dans le studio d'à côté.</li>
-                            </ul>
-                        </div>
-                    </Accordion>
-                </div>
-
-                <h4 className="text-xl font-bold text-white border-b border-gray-700 pb-2 mt-8 mb-4 flex items-center gap-2"><IconCpu/> 3. Post-Production : Transformer le PC en Nœud Broadcast</h4>
-                <div className="grid gap-6">
-                    <Accordion title="Les SmartNIC IT Pures (NVIDIA Mellanox ConnectX)" colorClass="text-ip" isOpenDefault={true}>
-                        <div className="space-y-4 text-sm text-gray-300">
-                            <p>La solution pour les énormes serveurs de Playout ou les fermes de rendu graphique (Unreal Engine).</p>
-                            <ul className="list-disc pl-5 space-y-3">
-                                <li><strong>L'arme secrète : Le Kernel Bypass (Rivermax) :</strong> Si on utilise la puce réseau de la carte mère pour absorber 10 Gbps (1,5 million de paquets/sec), le processeur de l'ordinateur fait un arrêt cardiaque. Les cartes Mellanox et l'API NVIDIA Rivermax dévient ce trafic. La puce réseau gère les entêtes IP/UDP/RTP toute seule et dépose directement l'image vidéo finale dans la RAM du PC ou la mémoire de la carte graphique. Charge processeur : minime.</li>
-                                <li><strong>La complexité IT :</strong> Attention, utiliser ces cartes purement informatiques demande un haut niveau de paramétrage sous Windows/Linux (gestion du PTP matériel, tuning système).</li>
-                            </ul>
-                        </div>
-                    </Accordion>
-
-                    <Accordion title="Les Cartes Hybrides dédiées Montage (AJA KONA IP / Blackmagic)" colorClass="text-broadcast" isOpenDefault={true}>
-                        <div className="space-y-4 text-sm text-gray-300">
-                            <p>C'est l'investissement <strong>Stratégique de Référence</strong> pour une station Premiere Pro ou DaVinci Resolve. Comment faire entrer l'IP sans devenir informaticien de métier ?</p>
-                            <ul className="list-disc pl-5 space-y-3">
-                                <li><strong>AJA KONA IP :</strong> Une carte PCIe avec deux cages fibres SFP28 (25G). Du point de vue d'Adobe Premiere, elle apparaît exactement comme ton ancienne carte SDI familière. Mais matériellement, elle gère l'orchestration NMOS, elle embarque sa propre horloge PTP (Hardware Timestamping) infaillible, et surtout, <strong>elle gère le standard de redondance ST 2022-7 (Red/Blue) toute seule</strong>.</li>
-                                <li><strong>Blackmagic DeckLink IP :</strong> La toute nouvelle génération pensée pour DaVinci Resolve. Elle convertit le réseau vidéo Multicast en signaux compréhensibles par le moteur colorimétrique de Resolve avec une latence quasi nulle.</li>
-                                <li><strong className="text-white">Le PTP en Post-Prod :</strong> Ces cartes "Hardware" sont primordiales car elles possèdent leur propre horloge PTP interne. Elles vont se verrouiller matériellement sur le Grandmaster de France TV, garantissant que lors d'un long dérushage, ton image (-20) et ton son réseau (-30) ne se désynchroniseront jamais, indépendamment des caprices de l'horloge de Windows ou macOS.</li>
-                            </ul>
-                        </div>
-                    </Accordion>
-                </div>
-                
-                <StrategicNote>
-                    La connaissance exacte des ponts logiciels (SRT) et matériels (AJA KONA IP) entre ton environnement naturel (la post-prod, le terrain) et l'environnement rigide d'un diffuseur national (Spine-Leaf Arista) est ton plus grand atout commercial. Tu peux proposer du "Grow-in-Edit" (montage pendant que l'événement tourne) à distance totale, en rassurant les ingénieurs sur le fait que ta machine est "2110 Native", verrouillée sur leur PTP, et sécurisée par la norme 2022-7. C'est l'argument qui clôt les négociations.
-                </StrategicNote>
-            </div>
-        );
-
-        const PTPDeep = () => (
-            <div className="space-y-6 fade-in">
-                <div className="glass-panel p-6 rounded-xl border-l-4 border-ptp">
-                    <h3 className="text-2xl font-bold text-white mb-2">ST 2059-2 : PTP (Precision Time Protocol)</h3>
-                    <p className="text-gray-400 text-sm italic mb-4">Adieu le Genlock/Blackburst. L'horloge réseau qui permet l'alignement des essences.</p>
-                    
-                    <p className="text-gray-300 mb-6">
-                        Le PTP (IEEE 1588) permet de distribuer une heure de référence absolue (Le Temps Atomique International - TAI) avec une précision sub-microseconde, en compensant automatiquement les délais de propagation dans les kilomètres de câbles fibre optique.
-                    </p>
-
-                    <Accordion title="L'algorithme BMCA (Best Master Clock Algorithm)" colorClass="text-ptp" isOpenDefault={true}>
-                        <p className="text-sm text-gray-300 mb-4">
-                            Comment le réseau IP choisit-il l'horloge de référence parmi toutes celles disponibles ? Il utilise le BMCA qui compare les caractéristiques des horloges en lice selon une priorité stricte :
-                        </p>
-                        <ol className="list-decimal pl-5 space-y-2 text-sm text-gray-400 bg-slate-900 p-4 rounded border border-slate-700">
-                            <li><strong>Priority 1 :</strong> Un chiffre défini manuellement (Le plus bas gagne). Permet à l'ingénieur de forcer le choix de l'horloge primaire.</li>
-                            <li><strong>Clock Class :</strong> Qualité intrinsèque. Verrouillée sur le GPS atomique ? Qualité maximale (Class 6). S'il perd le signal GPS (état Holdover), sa classe se dégrade et le réseau bascule sur le GPS de secours.</li>
-                            <li><strong>Clock Accuracy :</strong> La précision interne de son oscillateur local (rubidium ou quartz).</li>
-                            <li><strong>Priority 2 :</strong> Départage final si deux horloges ont la même classe/précision.</li>
-                            <li><strong>MAC Address :</strong> Si tout est rigoureusement identique, la machine avec l'adresse physique MAC la plus basse l'emporte.</li>
-                        </ol>
-                    </Accordion>
-
-                    <Accordion title="La mécanique de calcul du Délai Réseau (Delay_Req)" colorClass="text-ptp">
-                        <p className="text-sm text-gray-300 mb-4">
-                            L'horloge n'envoie pas juste l'heure au récepteur. Elle instaure un dialogue pour mesurer le temps de transit dans les switchs et les câbles (Time of Flight).
-                        </p>
-                        <div className="space-y-3 font-mono text-xs bg-black/50 p-4 rounded border border-gray-800">
-                            <div className="flex gap-4"><span className="text-yellow-500 font-bold w-24">1. Sync</span> <span className="text-gray-400">Le Grandmaster (GM) envoie l'heure de départ (T1).</span></div>
-                            <div className="flex gap-4"><span className="text-yellow-500 font-bold w-24">2. Follow_Up</span> <span className="text-gray-400">Le GM confirme l'heure exacte d'expédition matérielle de T1. Le récepteur enregistre l'heure d'arrivée (T2).</span></div>
-                            <div className="flex gap-4"><span className="text-blue-400 font-bold w-24">3. Delay_Req</span> <span className="text-gray-400">Le récepteur répond "Ping" à l'instant (T3).</span></div>
-                            <div className="flex gap-4"><span className="text-yellow-500 font-bold w-24">4. Delay_Resp</span> <span className="text-gray-400">Le GM reçoit la réponse à (T4) et renvoie ce chiffre au récepteur.</span></div>
-                            <div className="mt-4 text-ip border-t border-gray-800 pt-2">
-                                Résultat calculé par la machine : <br/>
-                                <strong>Délai de transit = ((T4 - T3) + (T2 - T1)) / 2</strong><br/>
-                                La machine additionne ce délai à l'heure du GM pour que son image soit générée exactement au même millionième de seconde que les autres.
+                            <p>En tant que monteur, tu as passé 30 ans à gérer du SDI. Dans le SDI, le son est "embeddé" (intégré) dans le signal vidéo. Il n'existe pas physiquement séparé. Pour envoyer l'audio d'une caméra vers une console de mixage, il faut un boîtier matériel "Dés-embeddeur", extraire le son, et l'envoyer par un autre câble (AES/EBU ou Analogique).</p>
+                            
+                            <div className="bg-slate-800 p-4 rounded-lg border-l-2 border-audio">
+                                <h5 className="font-bold text-white mb-2">La libération par l'AES67 (ST 2110-30)</h5>
+                                <p className="mb-3">La norme ST 2110 est dite "dé-multiplexée" (Essences séparées). La caméra IP ne mélange plus l'image et le son. Elle fabrique deux flux IP différents : l'un pour la vidéo (sur l'IP 239.120.x.x), l'autre pour le son en format <strong>AES67</strong> (sur l'IP 239.130.x.x).</p>
+                                <p className="mb-3">L'AES67 est un standard d'interopérabilité (High Performance Audio-over-IP). Il permet de transporter de l'audio PCM non compressé (comme du WAV) directement dans des paquets réseaux informatiques.</p>
+                                <h6 className="font-bold text-white mt-4">Les conséquences pratiques et matérielles :</h6>
+                                <ul className="list-disc pl-5 space-y-2 text-gray-400">
+                                    <li>L'ingénieur du son s'abonne avec l'IGMP <em>uniquement</em> à l'adresse réseau audio de la caméra. Le gros flux vidéo de 10 Gbps de la caméra ne vient jamais polluer le réseau de la console de mixage. Le dés-embeddeur a disparu.</li>
+                                    <li>Le standard <strong>Dante</strong> (le plus connu en spectacle live) a dû s'adapter. Les cartes Dante modernes intègrent un "Mode de compatibilité AES67". Un micro Dante peut donc cracher un flux compréhensible par l'écosystème ST 2110 de France Télévisions sans aucun boîtier de conversion.</li>
+                                    <li>Le standard <strong>Ravenna</strong> (développé par Lawo) est nativement basé sur les mêmes principes que l'AES67. Il est donc totalement soluble dans le ST 2110-30.</li>
+                                </ul>
                             </div>
                         </div>
-                    </Accordion>
-
-                    <Accordion title="Boundary Clock vs Transparent Clock" colorClass="text-ptp">
-                        <p className="text-sm text-gray-300 mb-2">
-                            Si 1000 caméras interrogent le Grandmaster simultanément, son processeur explose. L'infrastructure réseau (Spine-Leaf) doit participer à la distribution du temps.
-                        </p>
-                        <ul className="list-disc pl-5 space-y-3 text-sm text-gray-400">
-                            <li><strong>Transparent Clock (TC) :</strong> Le switch modifie un champ dans le paquet PTP à la volée (le "Correction Field") pour y ajouter le temps précis que le paquet a passé à transiter dans ses propres puces internes. Très précis, mais le GM principal doit quand même répondre à 1000 machines.</li>
-                            <li><strong>Boundary Clock (BC) :</strong> <em>Le standard imposé en Broadcast 2110 lourd.</em> Le switch (Spine) agit comme un pare-feu PTP. Il devient esclave du Grandmaster principal, puis se transforme lui-même en "Sous-Grandmaster" pour toutes les machines connectées en dessous de lui. Il bloque et absorbe toutes les requêtes (Delay_Req) des caméras, protégeant l'horloge source.</li>
-                        </ul>
                     </Accordion>
                 </div>
             </div>
         );
 
-        const SDPAnalyzer = () => {
-            const [activeLine, setActiveLine] = useState(null);
-
-            const sdpLines = [
-                { id: 'v', code: 'v=0', desc: "Version du protocole SDP (Session Description Protocol)." },
-                { id: 'o', code: 'o=- 1675200000 1675200000 IN IP4 192.168.1.10', desc: "Origine. Indique le Session ID et l'IP de Management (OOB) de la machine source." },
-                { id: 's', code: 's=Caméra Plateau 1 (Video)', desc: "Nom de la session (texte libre, utilisé par les orchestrateurs pour affichage humain)." },
-                { id: 't', code: 't=0 0', desc: "Temps. 0 0 = Session permanente typique du Broadcast en direct." },
-                { id: 'm', code: 'm=video 50000 RTP/AVP 96', desc: "Média (video) envoyé sur le port UDP 50000. Utilise le profil dynamique RTP (96)." },
-                { id: 'c', code: 'c=IN IP4 239.120.0.1/32', desc: "L'adresse Multicast MEDIA exacte. L'adresse clé où les switchs feront leur IGMP Join." },
-                { id: 'a1', code: 'a=source-filter: incl IN IP4 239.120.0.1 172.16.1.10', desc: "Sécurité IGMPv3 (SSM) : Le récepteur ne doit accepter le flux Multicast QUE s'il provient de l'IP source vérifiée (172.16.1.10)." },
-                { id: 'a2', code: 'a=rtpmap:96 raw/90000', desc: "Mapping Payload. 'raw' signifie vidéo non compressée. L'horloge de cadencement vidéo (RTP timestamp clock) est de 90kHz (Standard SMPTE)." },
-                { id: 'a3', code: 'a=fmtp:96 sampling=YCbCr-4:2:2; width=1920; height=1080; exactframerate=50; depth=10', desc: "CARTE D'IDENTITÉ : ST 2110-20. Sans cette ligne, le récepteur ne saurait pas dessiner l'image (1080p50, 10-bit)." },
-                { id: 'a4', code: 'a=ts-refclk:ptp=IEEE1588-2008:00-11-22-ff-fe-33-44-55', desc: "Adresse MAC (Clock ID) de l'horloge Grandmaster PTP ayant servi à générer ce flux. Crucial pour synchroniser audio et vidéo." },
-            ];
-
+        const ControlNMOS = () => {
+            const [showJson, setShowJson] = useState(false);
+            
             return (
                 <div className="space-y-6 fade-in">
-                    <div className="glass-panel p-6 rounded-xl border-l-4 border-data">
-                        <h3 className="text-2xl font-bold text-white mb-2">Analyse Protocoles & Fichier SDP</h3>
-                        <p className="text-gray-300 mb-6">
-                            L'orchestrateur NMOS automatise les connexions, mais "sous le capot", il s'échange des contrats sous forme de fichiers texte : le SDP. C'est le passeport biométrique du flux vidéo. Un récepteur IP ne peut rien décoder s'il ne reçoit pas le SDP de la source.
-                        </p>
-
-                        <div className="grid md:grid-cols-2 gap-6 mb-8">
-                            <div className="bg-gray-900 p-4 rounded-xl border border-gray-700 font-mono text-sm shadow-xl">
-                                <div className="text-gray-500 mb-2 border-b border-gray-800 pb-2">/nmos/node/v1.3/senders/uuid/sdp</div>
-                                {sdpLines.map((line) => (
-                                    <div 
-                                        key={line.id} 
-                                        onClick={() => setActiveLine(line)}
-                                        className={`cursor-pointer px-2 py-1 my-1 rounded transition-colors duration-150 ${activeLine?.id === line.id ? 'bg-data text-white font-bold' : 'text-green-400 hover:bg-gray-800'}`}
-                                    >
-                                        {line.code}
+                    <div className="glass-panel p-6 rounded-xl border-l-4 border-yellow-500">
+                        <h3 className="text-2xl font-bold text-white mb-4">Contrôle, NMOS & Fichier SDP</h3>
+                        <p className="text-gray-400 text-sm mb-6">Le contrôle IP est la promesse de remplacer les câbles par des clics de souris. Mais l'humain ne tape pas d'adresses IP. On utilise des "Contrats" (le SDP) et un "Annuaire magique" (le NMOS).</p>
+                        
+                        <Accordion title="Le SDP (Session Description Protocol) expliqué Ligne par Ligne" colorClass="text-data" isOpenDefault={true}>
+                            <div className="space-y-4 text-sm text-gray-300">
+                                <p>C'est le passeport vital du flux. Lors de ton Labo FTV, tu devras analyser un SDP. En ST 2110, un moniteur reçoit des milliers de paquets UDP par seconde. Mais sans le SDP, il est incapable de savoir s'il s'agit de vidéo 1080i, de 1080p ou de 4K, car il n'y a <strong>aucune</strong> entête vidéo dans les paquets bruts ! Le récepteur a absolument besoin de lire le fichier texte SDP en amont pour configurer ses puces de décodage.</p>
+                                
+                                <div className="bg-black/60 p-5 rounded-lg font-mono text-xs text-gray-300 border border-gray-700">
+                                    <div className="mb-2 border-b border-gray-700 pb-2 text-gray-400">--- Exemple complet d'un SDP Vidéo (-20) ---</div>
+                                    
+                                    <div className="mb-4">
+                                        <span className="text-white font-bold">v=0</span><br/>
+                                        <span className="text-gray-500">// Version du protocole. Toujours 0. Information obligatoire mais sans incidence.</span>
                                     </div>
-                                ))}
+
+                                    <div className="mb-4">
+                                        <span className="text-white font-bold">o=- 1675200000 1675200000 IN IP4 192.168.1.10</span><br/>
+                                        <span className="text-gray-500">// o = Origin (Origine). C'est l'identification de la machine créatrice. Le chiffre long est un identifiant de session. Le 192.168.1.10 est l'adresse IP de "Management" (le réseau OOB) de la caméra.</span>
+                                    </div>
+
+                                    <div className="mb-4">
+                                        <span className="text-yellow-400 font-bold">s=Caméra Plateau 1 (Video)</span><br/>
+                                        <span className="text-gray-500">// s = Session Name. Le texte libre écrit par le technicien. C'est ça que l'orchestrateur (Lawo VSM) affichera sur l'écran tactile du réalisateur.</span>
+                                    </div>
+
+                                    <div className="mb-4">
+                                        <span className="text-white font-bold">t=0 0</span><br/>
+                                        <span className="text-gray-500">// t = Time. L'heure de début et de fin. "0 0" signifie que le flux est émis en permanence sans interruption. Typique de la télévision 24/7.</span>
+                                    </div>
+
+                                    <div className="mb-4">
+                                        <span className="text-white font-bold">m=video 50000 RTP/AVP 96</span><br/>
+                                        <span className="text-gray-500">// m = Media. Ligne critique ! Elle indique que c'est un flux "video", envoyé sur le port informatique UDP "50000", via le protocole RTP. Le chiffre "96" est un numéro de référence (Dynamic Payload Type) qui sera détaillé plus bas.</span>
+                                    </div>
+
+                                    <div className="mb-4 border-l-4 border-ip pl-2">
+                                        <span className="text-ip font-bold">c=IN IP4 239.120.10.5/32</span><br/>
+                                        <span className="text-gray-500">// c = Connection Data. L'adresse vitale absolue. C'est l'adresse Multicast MEDIA exacte sur laquelle le récepteur devra envoyer sa demande d'abonnement IGMP Join pour faire couler les données.</span>
+                                    </div>
+
+                                    <div className="mb-4">
+                                        <span className="text-white font-bold">a=source-filter: incl IN IP4 239.120.10.5 172.16.1.10</span><br/>
+                                        <span className="text-gray-500">// a = Attribute. Sécurité de type "SSM" (Source Specific Multicast). Le moniteur est prévenu : "N'accepte le trafic multicast 239.x que s'il est physiquement expédié par l'adresse réseau 172.16.1.10. Rejette les autres."</span>
+                                    </div>
+
+                                    <div className="mb-4">
+                                        <span className="text-white font-bold">a=rtpmap:96 raw/90000</span><br/>
+                                        <span className="text-gray-500">// a = Attribute. On explique le fameux numéro "96" de la ligne M. C'est du format "raw" (vidéo brute). L'horloge de référence pour le cadencement vidéo est définie sur 90 000 Hz, le standard broadcast.</span>
+                                    </div>
+
+                                    <div className="mb-4 border-l-4 border-video pl-2">
+                                        <span className="text-video font-bold">a=fmtp:96 sampling=YCbCr-4:2:2; width=1920; height=1080; exactframerate=50; depth=10</span><br/>
+                                        <span className="text-gray-500">// a = Format Parameters. La carte d'identité de l'image (ST 2110-20). Espace colorimétrique (4:2:2), Résolution (1080p), Cadence exacte (50 fps) et Profondeur de couleur (10 bits). C'est grâce à cette ligne que l'écran de ta salle de montage sait comment placer les pixels pour afficher l'image.</span>
+                                    </div>
+
+                                    <div>
+                                        <span className="text-ptp font-bold">a=ts-refclk:ptp=IEEE1588-2008:00-11-22-ff-fe-33-44-55</span><br/>
+                                        <span className="text-gray-500">// a = Timestamp Reference Clock. L'adresse MAC absolue de l'horloge Grandmaster PTP sur laquelle ce flux a été généré. Si l'essence Audio (-30) de cette caméra a la même adresse PTP, le récepteur pourra synchroniser l'image et le son à la microseconde près.</span>
+                                    </div>
+                                </div>
                             </div>
+                        </Accordion>
 
-                            <div>
-                                {activeLine ? (
-                                    <div className="bg-gray-900 p-6 rounded-xl border-t-4 border-data h-full animate-[fadeIn_0.2s_ease-out]">
-                                        <h4 className="text-xl font-mono text-white mb-4 inline-block px-3 py-1 rounded bg-black/50">{activeLine.code.split('=')[0]}=...</h4>
-                                        <p className="text-gray-300 leading-relaxed text-lg">{activeLine.desc}</p>
+                        <Accordion title="Le Standard NMOS : Automatiser le réseau (IS-04 et IS-05)" colorClass="text-yellow-500" isOpenDefault={true}>
+                            <div className="space-y-4 text-sm text-gray-300">
+                                <p>C'est l'AMWA (Advanced Media Workflow Association) qui a créé le NMOS (Networked Media Open Specifications). Sans lui, il faudrait des informaticiens pour taper les fichiers SDP et les IP à la main à chaque fois qu'on déplace une caméra.</p>
+                                
+                                <div className="space-y-4 bg-slate-800 p-4 rounded-lg border-l-2 border-yellow-500">
+                                    <div>
+                                        <strong className="text-white text-base">IS-04 (Discovery & Registration) : L'Annuaire Automatique</strong>
+                                        <p className="text-gray-400 mt-2">Le technicien branche une nouvelle caméra IP Sony au mur de ton studio. Aussitôt, la caméra envoie un message informatique générique sur le réseau de Management (OOB). Elle dit : <em>"J'existe, je suis un 'Sender' (Émetteur), voici mon nom et voici mon adresse IP"</em>. L'orchestrateur de France TV (le logiciel VSM) possède un module appelé "Registry" (l'annuaire). Il entend la caméra, prend ses informations, et l'ajoute automatiquement dans la liste des sources disponibles. La caméra apparaît immédiatement dans l'interface du réalisateur. C'est du véritable Plug-and-Play audiovisuel.</p>
                                     </div>
-                                ) : (
-                                    <div className="bg-gray-900 p-6 rounded-xl border border-gray-700 border-dashed h-full flex items-center justify-center text-gray-500 text-center">
-                                        Clique sur une ligne de code SDP à gauche pour afficher le décryptage d'ingénierie.
+                                    
+                                    <div className="border-t border-gray-700 pt-4">
+                                        <strong className="text-white text-base">IS-05 (Connection Management) : Le Bouton "Play"</strong>
+                                        <p className="text-gray-400 mt-2">Maintenant, il faut relier cette caméra au moniteur du réalisateur. Le réalisateur appuie sur la case "Caméra Sony" de son écran tactile. Le logiciel VSM utilise le protocole IS-05. Il envoie une requête HTTP (identique au fonctionnement d'un site web) directement à l'adresse IP de management du Moniteur. Ce message contient le fichier SDP de la caméra. Le moniteur lit le SDP, trouve l'adresse Multicast (239.x), lance un abonnement IGMP sur le switch, et l'image apparaît.</p>
                                     </div>
-                                )}
+                                </div>
                             </div>
-                        </div>
-
-                        <Accordion title="Focus Normatif : ST 2110-21 (Traffic Shaping & Packet Pacing)" colorClass="text-video">
-                            <p className="text-sm text-gray-300 mb-3">
-                                C'est la norme cachée la plus importante pour la stabilité réseau globale. Si un serveur expédie toutes les données d'une image vidéo en une fraction de seconde, il sature les buffers des switchs provoquant des drops. Le ST 2110-21 oblige à lisser l'envoi des paquets (Pacing) en respectant un modèle mathématique ("Leaky Bucket" - Modèle du seau percé).
-                            </p>
-                            <ul className="list-disc pl-5 space-y-2 text-sm text-gray-400">
-                                <li><strong className="text-white">Profil Narrow (Type N) :</strong> Le Graal d'ingénierie. Les paquets IP sont espacés de manière mathématiquement parfaite dans le temps. C'est obligatoirement généré matériellement par des FPGA (Caméras Broadast, Gateways matériels).</li>
-                                <li><strong className="text-white">Profil Narrow Linear (Type NL) :</strong> Les paquets sont parfaitement espacés, mais l'émetteur n'envoie rien pendant le "V-Blank" (le temps de retour de faisceau vertical historique de la vidéo).</li>
-                                <li><strong className="text-white">Profil Wide (Type W) :</strong> Tolérance pour le monde IT. Les logiciels basés sur OS classiques (ex: Serveurs de Playout, Moteurs 3D, Post-prod logicielle) envoient par légères grappes (bursts) car ils dépendent des cycles CPU non garantis (Non-RTOS). C'est spécifiquement pour absorber ces profils WIDE imprécis qu'on exige des switchs à <em>Deep Buffers</em>.</li>
-                            </ul>
                         </Accordion>
                     </div>
                 </div>
             );
         };
+
+        const HardwareAndUseCases = () => (
+            <div className="space-y-6 fade-in">
+                <p className="text-gray-300 text-lg">
+                    L'écosystème matériel ST 2110 a rebattu les cartes. Les acteurs historiques (Sony, EVS, Grass Valley) cohabitent désormais avec des géants de la data IT pure. Voici l'inventaire exhaustif par zone opérationnelle (Topologies & Cas d'Usage).
+                </p>
+                
+                <h4 className="text-xl font-bold text-white border-b border-gray-700 pb-2 mt-8 mb-4 flex items-center gap-2"><IconNetwork/> 1. Nodal & Cœur de Réseau</h4>
+                <div className="grid gap-6">
+                    <Accordion title="Gateways & Processing Matériel Lourd (EVS Neuron)" colorClass="text-broadcast" isOpenDefault={true}>
+                        <div className="space-y-4 text-sm text-gray-300">
+                            <p>Dans un bâtiment hybride (transition SDI vers IP), il faut des "traducteurs" surpuissants. On utilise des "Lames" réseau FPGA.</p>
+                            <p>L'<strong>EVS Neuron</strong> est la référence absolue. C'est une carte électronique nue (FPGA) qu'on flashe avec différents firmwares selon le besoin du jour :</p>
+                            <ul className="list-disc pl-5 space-y-2 text-gray-400">
+                                <li>Mode Gateway : Il avale 32 vieux câbles SDI coaxiaux et les encapsule instantanément en flux ST 2110 IP propres.</li>
+                                <li>Mode HDR : Il applique des LUTs colorimétriques matérielles à la volée sur des dizaines de flux IP sans aucune latence CPU.</li>
+                            </ul>
+                        </div>
+                    </Accordion>
+                </div>
+
+                <h4 className="text-xl font-bold text-white border-b border-gray-700 pb-2 mt-8 mb-4 flex items-center gap-2"><IconCode/> 2. Le Terrain : Tournage News (ENG) & Captation Événement (REMI)</h4>
+                <div className="grid gap-6">
+                    <Accordion title="Le News 4G/5G et la passerelle SRT (Haivision / LiveU)" colorClass="text-yellow-500" isOpenDefault={true}>
+                        <div className="space-y-4 text-sm text-gray-300">
+                            <p>Comment intégrer un caméraman dans la rue (réseau 4G instable) dans l'écosystème ST 2110 ultra-rigide de la chaîne de TV ?</p>
+                            <ul className="list-disc pl-5 space-y-3">
+                                <li><strong>L'émission :</strong> Le JRI utilise un sac à dos LiveU, TVU, ou un encodeur Haivision Makito branché en SDI sur sa caméra. Il compresse l'image (H.265) et l'envoie via l'internet public en utilisant le protocole robuste <strong>SRT (Secure Reliable Transport)</strong> qui compense les pertes de la 4G.</li>
+                                <li><strong>La Réception Nodal :</strong> Au siège de France TV, un serveur matériel (Makito Decoder ou LiveU Server) réceptionne ce flux SRT. Sa mission : décompresser la vidéo et générer un "vrai" flux ST 2110 non-compressé (-20, -30, -40), l'horodater avec le PTP du bâtiment, et l'injecter sur le réseau Spine-Leaf. Dès lors, ce signal tourné dans la rue au smartphone ou à la petite caméra devient accessible instantanément pour toutes les salles de montage du bâtiment.</li>
+                            </ul>
+                        </div>
+                    </Accordion>
+
+                    <Accordion title="Sports & Événement : Les Stageboxes IP et le JPEG-XS (Riedel MediorNet)" colorClass="text-video" isOpenDefault={true}>
+                        <div className="space-y-4 text-sm text-gray-300">
+                            <p>Pour le sport ou un gros événement en direct, on ne veut pas compresser en H.265 (trop de latence, perte de fluidité). On loue une fibre noire (Dark Fiber) ou une ligne télécom à haut débit entre le stade et Paris.</p>
+                            <ul className="list-disc pl-5 space-y-3">
+                                <li><strong>Les Stageboxes (ex: Riedel MicroN UHD) :</strong> Disposés autour du terrain de foot ou de la scène, ces petits boîtiers récoltent les signaux SDI des caméras, l'audio des micros, et les ordres d'intercom.</li>
+                                <li><strong>Le transport JPEG-XS (ST 2110-22) :</strong> Envoyer 15 caméras 4K non-compressées (12 Gbps chacune) coûterait des millions en location de fibre. Les boîtiers compressent l'image 4K avec un ratio très léger (10:1) appelé JPEG-XS. L'image passe de 12 Gbps à 1,2 Gbps. Visuellement sans aucune perte (Lossless visuel), et surtout avec une latence de l'ordre de quelques millisecondes (le temps du trajet de la lumière dans la fibre). Le réalisateur à Paris pilote les caméras du stade de Marseille comme si elles étaient dans le studio d'à côté.</li>
+                            </ul>
+                        </div>
+                    </Accordion>
+                </div>
+
+                <h4 className="text-xl font-bold text-white border-b border-gray-700 pb-2 mt-8 mb-4 flex items-center gap-2"><IconCpu/> 3. Post-Production : Transformer le PC en Salle de Montage Broadcast</h4>
+                <div className="grid gap-6">
+                    <Accordion title="Cartes SmartNIC Informatiques (NVIDIA Mellanox ConnectX)" colorClass="text-ip" isOpenDefault={true}>
+                        <div className="space-y-4 text-sm text-gray-300">
+                            <p>La solution pour les énormes fermes de rendu, les serveurs d'habillage lourd ou le Moteur Unreal Engine.</p>
+                            <ul className="list-disc pl-5 space-y-3">
+                                <li><strong>Le Kernel Bypass (Rivermax) :</strong> Recevoir un flux UHD (1,5 million de paquets UDP/sec) tue le processeur de l'ordinateur. Ces cartes Mellanox contournent le noyau Windows (Kernel). La puce de la carte réseau dés-encapsule le 2110 toute seule et pose directement l'image dans la RAM ou la carte graphique (GPU). Charge processeur : minime.</li>
+                                <li><strong>Complexité :</strong> Ces cartes exigent un haut niveau de paramétrage IT par les ingénieurs (tuning du système, gestion du PTP purement informatique).</li>
+                            </ul>
+                        </div>
+                    </Accordion>
+
+                    <Accordion title="Cartes d'Acquisition Hybrides (AJA KONA IP / Blackmagic) : L'outil du Monteur" colorClass="text-broadcast" isOpenDefault={true}>
+                        <div className="space-y-4 text-sm text-gray-300">
+                            <p>C'est l'investissement <strong>Stratégique de Référence</strong> pour une station Premiere Pro ou DaVinci Resolve. Comment faire entrer l'IP sans devenir informaticien de métier ?</p>
+                            <ul className="list-disc pl-5 space-y-3">
+                                <li><strong>AJA KONA IP :</strong> Une carte PCIe avec deux cages fibres SFP28 (25G). Du point de vue d'Adobe Premiere, elle apparaît exactement comme ton ancienne carte d'acquisition SDI familière. Mais matériellement, elle gère l'orchestration NMOS, elle embarque sa propre horloge PTP (Hardware Timestamping) infaillible, et surtout, <strong>elle gère le standard de redondance ST 2022-7 (Red/Blue) toute seule</strong>.</li>
+                                <li><strong>Blackmagic DeckLink IP :</strong> La toute nouvelle génération pensée pour DaVinci Resolve. Elle convertit le réseau vidéo Multicast en signaux compréhensibles par le moteur colorimétrique de Resolve avec une latence quasi nulle.</li>
+                                <li><strong className="text-white">Le Grow-in-Edit Multicast :</strong> Grâce à ces cartes, le monteur n'attend plus la fin du match ou l'ingest sur le serveur central. Il s'abonne <em>directement</em> au flux multicast de la Caméra 3 du stade (converti via SRT ou JPEG-XS) qui arrive sur le réseau. Il peut commencer à dérusher et monter un résumé alors que l'événement se déroule, le tout en direct de sa machine.</li>
+                            </ul>
+                        </div>
+                    </Accordion>
+                </div>
+            </div>
+        );
+
+        const LaboHardware = () => (
+            <div className="space-y-6 fade-in">
+                <div className="glass-panel p-6 rounded-xl border-l-4 border-ip">
+                    <h3 className="text-2xl font-bold text-white mb-4">Le Matériel du Labo (Jour 2)</h3>
+                    <p className="text-gray-400 text-sm mb-6">Le programme détaille précisément l'inventaire matériel sur lequel tu vas mettre les mains. Voici l'antisèche pour ne pas être pris au dépourvu et montrer ta culture d'intégration.</p>
+                    
+                    <div className="grid gap-4">
+                        <div className="bg-slate-800/80 p-4 rounded border-l-2 border-ip">
+                            <h4 className="font-bold text-white text-base">Switch 48p 1/10/25G, 6p 40/100G</h4>
+                            <p className="text-sm text-gray-400 mt-1">C'est le switch d'accès ("Leaf") de ton atelier. Les 48 ports (en 10GbE ou 25GbE selon les modules SFP) servent à brancher tes caméras, tes PC Windows 10 et tes Gateways de conversion. Les 6 gros ports à très haute vitesse (100G) serviraient, dans un cas réel, de câbles "Uplink" pour remonter l'ensemble du trafic vers les routeurs centraux ("Spine").</p>
+                        </div>
+                        
+                        <div className="bg-slate-800/80 p-4 rounded border-l-2 border-video">
+                            <h4 className="font-bold text-white text-base">Passerelle SDI to SMPTE ST 2110 (Gateways)</h4>
+                            <p className="text-sm text-gray-400 mt-1">L'atelier possède 3 caméras SDI (coaxiales classiques) et 2 écrans SDI. Comme ils ne parlent pas "informatique", on utilise ces passerelles (ex: Riedel, AJA ou EVS Neuron). Elles "avalent" le signal BNC SDI de tes caméras, le numérisent, l'horodatent avec le PTP du réseau, et créent les flux IP Multicast (ST 2110-20/30/40) envoyés sur les fibres. À l'inverse, elles réceptionnent les flux IP pour les transformer en SDI lisible par tes écrans de contrôle.</p>
+                        </div>
+
+                        <div className="bg-slate-800/80 p-4 rounded border-l-2 border-broadcast">
+                            <h4 className="font-bold text-white text-base">SFP Transceiver Multimode</h4>
+                            <p className="text-sm text-gray-400 mt-1">Les SFP (Small Form-factor Pluggable) sont les petites "têtes" optiques métalliques que tu enfonces dans les ports "vides" du switch ou des cartes d'ordinateurs. Elles convertissent l'électricité de la machine en lumière pour la fibre. Le terme <em>Multimode</em> indique qu'on utilise de la fibre optique à cœur large (souvent de couleur turquoise, norme OM3/OM4). C'est parfait pour les courtes distances (inter-baies dans un même local). La fibre <em>Monomode</em> (souvent jaune), plus chère, est réservée aux très longues distances entre bâtiments.</p>
+                        </div>
+
+                        <div className="bg-slate-800/80 p-4 rounded border-l-2 border-ptp">
+                            <h4 className="font-bold text-white text-base">Générateur Master Sync / MasterClock</h4>
+                            <p className="text-sm text-gray-400 mt-1">Le cœur battant de l'installation. Ton syllabus prévoit le "Paramétrage du Grand Master". Tu devras accéder à l'interface de ce boîtier (ex: Meinberg ou Tektronix) pour t'assurer qu'il s'est bien verrouillé sur le GPS (pour le TAI), et qu'il distribue son signal horaire PTP (IEEE 1588) sur le réseau en respectant scrupuleusement le profil "Broadcast" (SMPTE 2059-2). C'est lui qui empêchera les flashs noirs et la désynchronisation audio.</p>
+                        </div>
+
+                        <div className="bg-slate-800/80 p-4 rounded border-l-2 border-yellow-500">
+                            <h4 className="font-bold text-white text-base">IP Multi-Viewer</h4>
+                            <p className="text-sm text-gray-400 mt-1">Un serveur, ou une lame FPGA dédiée, dont le seul but est de recevoir les données du réseau, sans jamais émettre de contenu propre. L'orchestrateur (NMOS) lui ordonnera de s'abonner (via des trames IGMP Join) aux flux Multicast de tes 3 caméras IP converties. Le processeur interne du Multi-Viewer va réduire la résolution de ces images (scaler), composer une mosaïque (quad-split), et expédier cette image unifiée vers l'écran de monitoring principal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
 
         const AdvancedCalculator = () => {
             const [res, setRes] = useState("1920x1080");
@@ -724,11 +597,13 @@
             const [ptime, setPtime] = useState("1"); // 1ms vs 125us
 
             // Deep Video Math (ST 2110-20)
-            const [w, h] = res.split('x').map(Number);
+            const dimensions = res ? res.split('x').map(Number) : [1920, 1080];
+            const w = dimensions[0] || 1920;
+            const h = dimensions[1] || 1080;
             const activePixels = w * h;
             
             // Uncompressed 10-bit 4:2:2 (20 bits per pixel)
-            const rawVideoBps = activePixels * parseInt(fps) * 20;
+            const rawVideoBps = activePixels * parseInt(fps || "50") * 20;
             
             // Pgroup structure: 2.5 pixels (5 bytes) per pgroup in 10-bit 4:2:2.
             // ST 2110-20 payload overhead: IP (20) + UDP (8) + RTP (12) + Extended Header (8) = 48 bytes per packet
@@ -736,7 +611,7 @@
             const pixelsPerPacket = pgroupsPerPacket * 2.5;
             
             const packetsPerFrame = Math.ceil(activePixels / pixelsPerPacket);
-            const videoPps = packetsPerFrame * parseInt(fps); // Packets per second
+            const videoPps = packetsPerFrame * parseInt(fps || "50"); // Packets per second
             
             const totalBytesPerPacket = 1420 + 48 + 14; // payload + IP/UDP/RTP + Ethernet Header
             const finalVideoGbps = (videoPps * totalBytesPerPacket * 8) / 1000000000;
@@ -744,9 +619,9 @@
             // Deep Audio Math (ST 2110-30)
             const sampRate = 48000;
             const bitDepth = 24;
-            const pTimeNum = ptime === "1" ? 0.001 : 0.000125;
+            const pTimeNum = parseFloat(ptime) === 1 ? 0.001 : 0.000125;
             const samplesPerPacket = sampRate * pTimeNum;
-            const audioPayloadBytes = samplesPerPacket * parseInt(audioChannels) * (bitDepth/8);
+            const audioPayloadBytes = samplesPerPacket * parseInt(audioChannels || "16") * (bitDepth/8);
             
             const audioPps = 1 / pTimeNum; // 1000 pps (1ms) or 8000 pps (125us)
             const audioTotalBytesPerPacket = audioPayloadBytes + 40 + 14 + 12; // payload + RTP/UDP/IP + Eth
@@ -761,9 +636,9 @@
             } else if (totalTrafficGbps < 9.0) {
                 hwRec = { port: "10GbE (SFP+)", desc: "Adapté pour la HD. Mais attention au goulet d'étranglement : marge de sécurité très faible pour de l'UHD/4K 50p. Fort risque de pertes de paquets en cas de micro-rafales.", style: "border-yellow-600 bg-yellow-900/20 text-yellow-100", icon: "text-yellow-500" };
             } else if (totalTrafficGbps < 24.0) {
-                hwRec = { port: "25GbE (SFP28)", desc: "La recommandation standard absolue. Assure l'absorption sereine de l'UHD et de la 4K DCI non-compressée. Idéal pour équiper une station de montage avec une SmartNIC Mellanox/ConnectX.", style: "border-ip/50 bg-ip/10 text-ip", icon: "text-ip" };
+                hwRec = { port: "25GbE (SFP28)", desc: "La recommandation standard absolue. Assure l'absorption sereine de l'UHD et de la 4K DCI non-compressée. Idéal pour équiper une station de montage avec une SmartNIC Mellanox/ConnectX ou une carte AJA Kona IP.", style: "border-ip/50 bg-ip/10 text-ip", icon: "text-ip" };
             } else {
-                hwRec = { port: "100GbE (QSFP28)", desc: "Dimensionné pour l'infrastructure réseau (Uplinks Spine-Leaf) ou les serveurs d'ingest massifs (plusieurs flux UHD simultanés). Surdimensionné pour une station individuelle.", style: "border-broadcast/50 bg-broadcast/10 text-broadcast", icon: "text-broadcast" };
+                hwRec = { port: "100GbE (QSFP28)", desc: "Dimensionné pour l'infrastructure réseau (Uplinks Spine-Leaf) ou les serveurs d'ingest massifs (plusieurs flux UHD simultanés). Surdimensionné pour une station de montage individuelle.", style: "border-broadcast/50 bg-broadcast/10 text-broadcast", icon: "text-broadcast" };
             }
 
             return (
@@ -848,7 +723,7 @@
                         {/* Bloc de Recommandation Matérielle */}
                         <div className={`mt-8 p-4 rounded-lg border ${hwRec.style} transition-all duration-300 shadow-md`}>
                             <h4 className="font-bold flex items-center gap-2 mb-2 text-lg">
-                                <IconCpu className={`w-6 h-6 ${hwRec.icon}`} />
+                                <IconCalc className={`w-6 h-6 ${hwRec.icon}`} />
                                 Cible Matérielle : {hwRec.port}
                             </h4>
                             <p className="text-sm opacity-90 leading-relaxed">
@@ -870,13 +745,12 @@
             const [activeTab, setActiveTab] = useState('arch');
 
             const tabs = [
-                { id: 'arch', label: 'Spine-Leaf & IGMP', icon: <IconNetwork /> },
-                { id: 'addr', label: 'Adressage & Isolation', icon: <IconMap /> },
-                { id: 'hw', label: 'Hardware Broadcast', icon: <IconCpu /> },
-                { id: 'topo', label: 'Topologies & News', icon: <IconLayout /> },
-                { id: 'ptp', label: 'PTP / Synchro', icon: <IconClock /> },
-                { id: 'sdp', label: 'SDP & Normes', icon: <IconCode /> },
-                { id: 'calc', label: 'Calculette de Bande', icon: <IconCalc /> },
+                { id: 'arch', label: 'Réseau & Archi', icon: <IconNetwork /> },
+                { id: 'normes', label: 'Normes & Essences', icon: <IconLayers /> },
+                { id: 'ctrl', label: 'Contrôle & NMOS', icon: <IconCode /> },
+                { id: 'hw', label: 'Hardware & Scénarios', icon: <IconHardware /> },
+                { id: 'labo', label: 'Matériel Labo', icon: <IconHardware /> },
+                { id: 'calc', label: 'Calculateur', icon: <IconCalc /> },
             ];
 
             return (
@@ -892,7 +766,7 @@
                                 <div className="leading-tight">
                                     <h1 className="text-3xl md:text-4xl font-black text-white tracking-tight">ST 2110</h1>
                                     <div className="text-xs text-gray-400 font-mono mt-1 uppercase tracking-widest">
-                                        Écosystème Broadcast / Stratégie & Architecture
+                                        France TV Université / Préparation Labo
                                     </div>
                                 </div>
                             </div>
@@ -917,20 +791,20 @@
 
                     {/* Main Content Area */}
                     <main className="flex-1 max-w-5xl mx-auto w-full px-4 py-10">
-                        {activeTab === 'arch' && <ArchitectureDeep />}
+                        {activeTab === 'arch' && <ArchitectureNetwork />}
                         {activeTab === 'addr' && <AddressingDeep />}
-                        {activeTab === 'hw' && <HardwareDeep />}
-                        {activeTab === 'topo' && <TopologiesDeep />}
-                        {activeTab === 'ptp' && <PTPDeep />}
-                        {activeTab === 'sdp' && <SDPAnalyzer />}
+                        {activeTab === 'normes' && <NormsEssences />}
+                        {activeTab === 'ctrl' && <ControlNMOS />}
+                        {activeTab === 'hw' && <HardwareAndUseCases />}
+                        {activeTab === 'labo' && <LaboHardware />}
                         {activeTab === 'calc' && <AdvancedCalculator />}
                     </main>
                     
                     {/* Footer */}
-                    <footer className="border-t border-gray-900 bg-black/60 py-8 text-center mt-auto backdrop-blur-md">
+                    <footer className="border-t border-gray-900 bg-black/60 py-6 text-center mt-auto backdrop-blur-md">
                         <div className="max-w-4xl mx-auto px-6">
-                            <p className="text-gray-400 text-sm leading-relaxed">
-                                <strong>La méthode de l'ingénierie cognitive :</strong> Comprendre la mécanique profonde des réseaux (l'isolation logique des flux, le routage IGMP sans goulot d'étranglement, la sécurité redondante 2022-7) permet de désacraliser les architectures de télévision moderne. L'anticipation technique et la maîtrise théorique sont les meilleurs boucliers contre le stress opérationnel en direct, assurant la résilience et la longévité de carrière des équipes d'exploitation.
+                            <p className="text-xs text-gray-600 font-mono uppercase tracking-widest">
+                                &copy; QUID VIDEO / SUPPORT D'INGÉNIERIE COGNITIVE
                             </p>
                         </div>
                     </footer>
